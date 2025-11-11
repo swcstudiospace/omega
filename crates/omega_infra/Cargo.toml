@@ -1,0 +1,33 @@
+[package]
+name = "omega_infra"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+omega_snaps.workspace = true
+omega_fs.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+dirs.workspace = true
+dotenv.workspace = true
+omega_domain.workspace = true
+omega_services.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+bytes.workspace = true
+pretty_assertions.workspace = true
+inquire.workspace = true
+tempfile.workspace = true
+rmcp.workspace = true
+tracing.workspace = true
+backon.workspace = true
+thiserror.workspace = true
+omega_app.workspace = true
+omega_walker.workspace = true
+lazy_static.workspace = true
+tokio-stream.workspace = true
+reqwest-eventsource.workspace = true
+globset.workspace = true
+futures.workspace = true

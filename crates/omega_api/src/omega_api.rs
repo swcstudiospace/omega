@@ -1,0 +1,190 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+
+use anyhow::{Context, Result};
+use omega_app::dto::{AppConfig, InitAuth};
+use omega_app::{
+    AppConfigService, AuthService, ConversationService, EnvironmentService, FileDiscoveryService,
+    OmegaApp, McpConfigManager, ProviderRegistry, ProviderService, Services, User, UserUsage,
+    Walker, WorkflowService,
+};
+use omega_domain::*;
+use omega_infra::OmegaInfra;
+use omega_services::{CommandInfra, OmegaServices};
+use omega_stream::MpscStream;
+
+use crate::API;
+
+pub struct OmegaAPI<S, F> {
+    services: Arc<S>,
+    infra: Arc<F>,
+}
+
+impl<A, F> OmegaAPI<A, F> {
+    pub fn new(services: Arc<A>, infra: Arc<F>) -> Self {
+        Self { services, infra }
+    }
+}
+
+impl OmegaAPI<OmegaServices<OmegaInfra>, OmegaInfra> {
+    pub fn init(restricted: bool, cwd: PathBuf) -> Self {
+        let infra = Arc::new(OmegaInfra::new(restricted, cwd));
+        let app = Arc::new(OmegaServices::new(infra.clone()));
+        OmegaAPI::new(app, infra)
+    }
+}
+
+#[async_trait::async_trait]
+impl<A: Services, F: CommandInfra> API for OmegaAPI<A, F> {
+    async fn discover(&self) -> Result<Vec<File>> {
+        let environment = self.services.get_environment();
+        let config = Walker::unlimited().cwd(environment.cwd);
+        self.services.collect_files(config).await
+    }
+
+    async fn tools(&self) -> anyhow::Result<Vec<ToolDefinition>> {
+        let omega_app = OmegaApp::new(self.services.clone());
+        omega_app.list_tools().await
+    }
+
+    async fn models(&self) -> Result<Vec<Model>> {
+        Ok(self
+            .services
+            .models(self.provider().await.context("User is not logged in")?)
+            .await?)
+    }
+
+    async fn chat(
+        &self,
+        chat: ChatRequest,
+    ) -> anyhow::Result<MpscStream<Result<ChatResponse, anyhow::Error>>> {
+        // Create a OmegaApp instance and delegate the chat logic to it
+        let omega_app = OmegaApp::new(self.services.clone());
+        omega_app.chat(chat).await
+    }
+
+    async fn init_conversation<W: Into<Workflow> + Send + Sync>(
+        &self,
+        workflow: W,
+    ) -> anyhow::Result<Conversation> {
+        self.services.create_conversation(workflow.into()).await
+    }
+
+    async fn upsert_conversation(&self, conversation: Conversation) -> anyhow::Result<()> {
+        self.services.upsert(conversation).await
+    }
+
+    async fn compact_conversation(
+        &self,
+        conversation_id: &ConversationId,
+    ) -> anyhow::Result<CompactionResult> {
+        let omega_app = OmegaApp::new(self.services.clone());
+        omega_app.compact_conversation(conversation_id).await
+    }
+
+    fn environment(&self) -> Environment {
+        self.services.get_environment().clone()
+    }
+
+    async fn read_workflow(&self, path: Option<&Path>) -> anyhow::Result<Workflow> {
+        let app = OmegaApp::new(self.services.clone());
+        app.read_workflow(path).await
+    }
+
+    async fn read_merged(&self, path: Option<&Path>) -> anyhow::Result<Workflow> {
+        let app = OmegaApp::new(self.services.clone());
+        app.read_workflow_merged(path).await
+    }
+
+    async fn write_workflow(&self, path: Option<&Path>, workflow: &Workflow) -> anyhow::Result<()> {
+        let app = OmegaApp::new(self.services.clone());
+        app.write_workflow(path, workflow).await
+    }
+
+    async fn update_workflow<T>(&self, path: Option<&Path>, f: T) -> anyhow::Result<Workflow>
+    where
+        T: FnOnce(&mut Workflow) + Send,
+    {
+        self.services.update_workflow(path, f).await
+    }
+
+    async fn conversation(
+        &self,
+        conversation_id: &ConversationId,
+    ) -> anyhow::Result<Option<Conversation>> {
+        self.services.find(conversation_id).await
+    }
+
+    async fn execute_shell_command(
+        &self,
+        command: &str,
+        working_dir: PathBuf,
+    ) -> anyhow::Result<CommandOutput> {
+        self.infra
+            .execute_command(command.to_string(), working_dir)
+            .await
+    }
+    async fn read_mcp_config(&self) -> Result<McpConfig> {
+        self.services
+            .read_mcp_config()
+            .await
+            .map_err(|e| anyhow::anyhow!(e))
+    }
+
+    async fn write_mcp_config(&self, scope: &Scope, config: &McpConfig) -> Result<()> {
+        self.services
+            .write_mcp_config(config, scope)
+            .await
+            .map_err(|e| anyhow::anyhow!(e))
+    }
+
+    async fn execute_shell_command_raw(
+        &self,
+        command: &str,
+    ) -> anyhow::Result<std::process::ExitStatus> {
+        let cwd = self.environment().cwd;
+        self.infra.execute_command_raw(command, cwd).await
+    }
+
+    async fn init_login(&self) -> Result<InitAuth> {
+        let omega_app = OmegaApp::new(self.services.clone());
+        omega_app.init_auth().await
+    }
+
+    async fn login(&self, auth: &InitAuth) -> Result<()> {
+        let omega_app = OmegaApp::new(self.services.clone());
+        omega_app.login(auth).await
+    }
+
+    async fn logout(&self) -> Result<()> {
+        let omega_app = OmegaApp::new(self.services.clone());
+        omega_app.logout().await
+    }
+    async fn provider(&self) -> anyhow::Result<Provider> {
+        self.services
+            .get_provider(self.services.read_app_config().await.unwrap_or_default())
+            .await
+    }
+    async fn app_config(&self) -> anyhow::Result<AppConfig> {
+        self.services.read_app_config().await
+    }
+
+    async fn user_info(&self) -> Result<Option<User>> {
+        let provider = self.provider().await?;
+        if let Some(api_key) = provider.key() {
+            let user_info = self.services.user_info(api_key).await?;
+            return Ok(Some(user_info));
+        }
+        Ok(None)
+    }
+
+    async fn user_usage(&self) -> Result<Option<UserUsage>> {
+        let provider = self.provider().await?;
+        if let Some(api_key) = provider.key() {
+            let user_usage = self.services.user_usage(api_key).await?;
+            return Ok(Some(user_usage));
+        }
+        Ok(None)
+    }
+}

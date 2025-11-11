@@ -1,0 +1,10 @@
+workflow_name: tech-spec
+status: complete
+project_level: 0
+stories_sequence: ["rebrand-setup"]
+todo_story: ""
+todo_title: ""
+in_progress_story: ""
+stories_done: ["rebrand-setup"]
+next_workflow: story-done
+next_agent: dev

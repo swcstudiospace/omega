@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+use std::path::Path;
+use std::sync::Arc;
+
+use omega_app::{FsUndoOutput, FsUndoService};
+
+use crate::utils::assert_absolute_path;
+use crate::{FileInfoInfra, FileReaderInfra, SnapshotInfra};
+
+/// Reverts the most recent file operation (create/modify/delete) on a specific
+/// file. Use this tool when you need to recover from incorrect file changes or
+/// if a revert is requested by the user.
+#[derive(Default)]
+pub struct OmegaFsUndo<F>(Arc<F>);
+
+impl<F> OmegaFsUndo<F> {
+    pub fn new(infra: Arc<F>) -> Self {
+        Self(infra)
+    }
+}
+
+#[async_trait::async_trait]
+impl<F: FileInfoInfra + FileReaderInfra + SnapshotInfra> FsUndoService for OmegaFsUndo<F> {
+    async fn undo(&self, path: String) -> anyhow::Result<FsUndoOutput> {
+        let mut output = FsUndoOutput::default();
+        let path = Path::new(&path);
+        assert_absolute_path(path)?;
+        if self.0.exists(path).await? {
+            output.before_undo = Some(self.0.read_utf8(path).await?);
+        }
+        self.0.undo_snapshot(path).await?;
+        if self.0.exists(path).await? {
+            output.after_undo = Some(self.0.read_utf8(path).await?);
+        }
+
+        Ok(output)
+    }
+}

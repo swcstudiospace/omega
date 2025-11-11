@@ -1,0 +1,16 @@
+installation:
+  version: 6.0.0-alpha.8
+  installDate: '2025-11-11T20:09:43.049Z'
+  lastUpdated: '2025-11-11T20:09:43.049Z'
+modules:
+  - core
+  - bmb
+  - bmm
+  - cis
+ides:
+  - claude-code
+  - github-copilot
+  - windsurf
+  - iflow
+  - qwen
+  - trae

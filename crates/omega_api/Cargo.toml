@@ -1,0 +1,28 @@
+[package]
+name = "omega_api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+omega_domain.workspace = true
+omega_stream.workspace = true
+omega_services.workspace = true
+omega_walker.workspace = true
+omega_infra.workspace = true
+omega_snaps.workspace = true
+serde_yml.workspace = true
+serde_json.workspace = true
+merge.workspace = true
+bytes.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+futures.workspace = true
+omega_app.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true }
+insta.workspace = true
+serde.workspace = true
