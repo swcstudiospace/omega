@@ -64,15 +64,15 @@ pub struct Cli {
     /// This mode provides a modern user interface for the application [WIP].
     #[arg(long, default_value_t = false, short = 'n')]
     pub neo_ui: bool,
-    /// Working directory to set before starting forge.
+    /// Working directory to set before starting Omega.
     ///
     /// If provided, the application will change to this directory before
-    /// starting. This allows running forge from a different directory.
+    /// starting. This allows running Omega from a different directory.
     pub directory: Option<PathBuf>,
-    /// Create a new sandbox env and start forge in that directory.
+    /// Create a new sandbox env and start Omega in that directory.
     ///
     /// When specified, creates a new git worktree in the parent folder
-    /// (if it doesn't already exist) and then starts forge in that directory.
+    /// (if it doesn't already exist) and then starts Omega in that directory.
     /// The worktree name will be used as the branch name.
     #[arg(long)]
     pub sandbox: Option<String>,

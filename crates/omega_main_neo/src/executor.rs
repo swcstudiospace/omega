@@ -65,7 +65,7 @@ impl<T: API + 'static> Executor<T> {
         };
 
         let event = Event::new(
-            format!("{}/{}", AgentId::FORGE.as_str(), event_type),
+            format!("{}/{}", AgentId::Omega.as_str(), event_type),
             Some(Value::String(message.clone())),
         );
 

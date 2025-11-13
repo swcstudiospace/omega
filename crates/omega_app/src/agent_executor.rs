@@ -2,11 +2,11 @@
 use std::sync::Arc;
 
 use convert_case::{Case, Casing};
+use futures::StreamExt;
 use omega_display::TitleFormat;
 use omega_domain::{
     ChatRequest, ChatResponse, Event, ToolCallContext, ToolDefinition, ToolName, ToolOutput,
 };
-use futures::StreamExt;
 use tokio::sync::RwLock;
 
 use crate::error::Error;

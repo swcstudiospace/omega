@@ -17,7 +17,7 @@ pub fn init_tracing(log_path: PathBuf, tracker: Tracker) -> anyhow::Result<Guard
 
     tracing_subscriber::fmt()
         .json()
-        .with_env_filter(tracing_subscriber::EnvFilter::try_from_env("FORGE_LOG").unwrap_or(level))
+        .with_env_filter(tracing_subscriber::EnvFilter::try_from_env("Omega_LOG").unwrap_or(level))
         .with_timer(tracing_subscriber::fmt::time::uptime())
         .with_thread_ids(false)
         .with_target(false)
@@ -42,13 +42,13 @@ fn prepare_writer(
         let append = PostHogWriter::new(tracker);
         (
             tracing_appender::non_blocking(append),
-            tracing_subscriber::EnvFilter::new("forge=info"),
+            tracing_subscriber::EnvFilter::new("Omega=info"),
         )
     } else {
-        let append = tracing_appender::rolling::daily(log_path, "forge.log");
+        let append = tracing_appender::rolling::daily(log_path, "Omega.log");
         (
             tracing_appender::non_blocking(append),
-            tracing_subscriber::EnvFilter::new("forge=debug"),
+            tracing_subscriber::EnvFilter::new("Omega=debug"),
         )
     };
     (non_blocking, guard, env)

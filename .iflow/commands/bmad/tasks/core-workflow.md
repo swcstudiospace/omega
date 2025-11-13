@@ -4,7 +4,7 @@ When this command is used, execute the following task:
 
 ## Workflow Task
 
-<task id=".bmad/core/tasks/workflow.xml" name="Execute Workflow">
+<task id=".pap/core/tasks/workflow.xml" name="Execute Workflow">
   <objective>Execute given workflow by loading its configuration, following instructions, and producing output</objective>
 
   <llm critical="true">

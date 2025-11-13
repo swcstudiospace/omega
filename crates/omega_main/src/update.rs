@@ -6,14 +6,14 @@ use omega_api::{API, Update};
 use omega_tracker::VERSION;
 use update_informer::{Check, Version, registry};
 
-/// Package name for forge on npm.
-const FORGE_NPM_PACKAGE: &str = "forgecode";
+/// Package name for Omega on npm.
+const Omega_NPM_PACKAGE: &str = "Omegacode";
 
 /// Runs npm update in the background, failing silently
 async fn execute_update_command(api: Arc<impl API>) {
     // Spawn a new task that won't block the main application
     let output = api
-        .execute_shell_command_raw(&format!("npm update -g {FORGE_NPM_PACKAGE} --force"))
+        .execute_shell_command_raw(&format!("npm update -g {Omega_NPM_PACKAGE} --force"))
         .await;
 
     match output {
@@ -25,7 +25,7 @@ async fn execute_update_command(api: Arc<impl API>) {
         Ok(output) => {
             if output.success() {
                 let answer = crate::select::OmegaSelect::confirm(
-                    "You need to close forge to complete update. Do you want to close it now?",
+                    "You need to close Omega to complete update. Do you want to close it now?",
                 )
                 .with_default(true)
                 .prompt();
@@ -74,7 +74,7 @@ pub async fn on_update(api: Arc<impl API>, update: Option<&Update>) {
     }
 
     let informer =
-        update_informer::new(registry::Npm, FORGE_NPM_PACKAGE, VERSION).interval(frequency.into());
+        update_informer::new(registry::Npm, Omega_NPM_PACKAGE, VERSION).interval(frequency.into());
 
     if let Some(version) = informer.check_version().ok().flatten()
         && (auto_update || confirm_update(version).await)

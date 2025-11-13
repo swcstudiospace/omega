@@ -4,6 +4,8 @@ use derive_setters::Setters;
 use serde::{Deserialize, Serialize};
 
 use crate::xml::extract_tag_content;
+use std::fmt;
+
 use crate::{Error, Result, ToolCallArguments, ToolName};
 
 /// Unique identifier for a using a tool
@@ -23,6 +25,18 @@ impl ToolCallId {
     fn generate() -> Self {
         let id = format!("omega_call_id_{}", uuid::Uuid::new_v4());
         ToolCallId(id)
+    }
+}
+
+impl fmt::Display for ToolCallId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+impl Default for ToolCallId {
+    fn default() -> Self {
+        Self::generate()
     }
 }
 

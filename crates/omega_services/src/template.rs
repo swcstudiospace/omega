@@ -179,7 +179,7 @@ mod tests {
 
         // Actual: Render the partial-system-info template
         let actual = service
-            .render_template("{{> forge-partial-system-info.hbs }}", &data)
+            .render_template("{{> Omega-partial-system-info.hbs }}", &data)
             .await
             .unwrap();
 

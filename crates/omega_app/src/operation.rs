@@ -529,7 +529,7 @@ mod tests {
             stdout_max_line_length: 2000,
             http: Default::default(),
             max_file_size: 256 << 10, // 256 KiB
-            omega_api_url: Url::parse("http://forgecode.dev/api").unwrap(),
+            omega_api_url: Url::parse("http://Omegacode.dev/api").unwrap(),
         }
     }
 

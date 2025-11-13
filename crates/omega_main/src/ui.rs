@@ -6,6 +6,7 @@ use std::sync::Arc;
 use anyhow::{Context, Result};
 use colored::Colorize;
 use convert_case::{Case, Casing};
+use merge::Merge;
 use omega_api::{
     API, AgentId, AppConfig, ChatRequest, ChatResponse, Conversation, ConversationId, Event,
     InterruptionReason, Model, ModelId, Workflow,
@@ -15,7 +16,6 @@ use omega_domain::{McpConfig, McpServerConfig, Metrics, Provider, Scope};
 use omega_fs::OmegaFS;
 use omega_spinner::SpinnerManager;
 use omega_tracker::ToolCallPayload;
-use merge::Merge;
 use serde::Deserialize;
 use serde_json::Value;
 use tokio_stream::StreamExt;
@@ -379,7 +379,7 @@ impl<A: API + 'static, F: Fn() -> A> UI<A, F> {
                 self.on_message(Some(content.clone())).await?;
             }
             Command::Omega => {
-                self.on_agent_change(AgentId::FORGE).await?;
+                self.on_agent_change(AgentId::Omega).await?;
             }
             Command::Muse => {
                 self.on_agent_change(AgentId::MUSE).await?;
@@ -646,7 +646,7 @@ impl<A: API + 'static, F: Fn() -> A> UI<A, F> {
     async fn init_provider(&mut self) -> Result<Provider> {
         self.api.provider().await
         // match self.api.provider().await {
-        //     // Use the forge key if available in the config.
+        //     // Use the Omega key if available in the config.
         //     Ok(provider) => Ok(provider),
         //     Err(_) => {
         //         // If no key is available, start the login flow.

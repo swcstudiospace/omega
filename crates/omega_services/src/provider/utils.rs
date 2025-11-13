@@ -47,7 +47,7 @@ mod tests {
             HeaderValue::from_static("Bearer secret-api-key"),
         );
         headers.insert("x-api-key", HeaderValue::from_static("another-secret"));
-        headers.insert("x-title", HeaderValue::from_static("forge"));
+        headers.insert("x-title", HeaderValue::from_static("Omega"));
         headers.insert("content-type", HeaderValue::from_static("application/json"));
 
         let sanitized = sanitize_headers(&headers);
@@ -58,7 +58,7 @@ mod tests {
         );
         assert_eq!(
             sanitized.get("x-title"),
-            Some(&HeaderValue::from_static("forge"))
+            Some(&HeaderValue::from_static("Omega"))
         );
         assert_eq!(
             sanitized.get("content-type"),

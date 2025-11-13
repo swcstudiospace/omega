@@ -38,24 +38,24 @@ pub trait API: Sync + Send {
 
     /// Initializes a workflow configuration from the given path
     /// The workflow at the specified path is merged with the default
-    /// configuration If no path is provided, it will try to find forge.yaml
+    /// configuration If no path is provided, it will try to find Omega.yaml
     /// in the current directory or its parent directories
     async fn read_workflow(&self, path: Option<&Path>) -> Result<Workflow>;
 
     /// Reads the workflow from the given path and merges it with a default
     /// workflow. This provides a convenient way to get a complete workflow
     /// configuration without having to manually handle the merge logic.
-    /// If no path is provided, it will try to find forge.yaml in the current
+    /// If no path is provided, it will try to find Omega.yaml in the current
     /// directory or its parent directories
     async fn read_merged(&self, path: Option<&Path>) -> Result<Workflow>;
 
     /// Writes the given workflow to the specified path
-    /// If no path is provided, it will try to find forge.yaml in the current
+    /// If no path is provided, it will try to find Omega.yaml in the current
     /// directory or its parent directories
     async fn write_workflow(&self, path: Option<&Path>, workflow: &Workflow) -> Result<()>;
 
     /// Updates the workflow at the given path using the provided closure
-    /// If no path is provided, it will try to find forge.yaml in the current
+    /// If no path is provided, it will try to find Omega.yaml in the current
     /// directory or its parent directories
     async fn update_workflow<F>(&self, path: Option<&Path>, f: F) -> Result<Workflow>
     where

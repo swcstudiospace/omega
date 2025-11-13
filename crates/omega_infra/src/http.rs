@@ -119,7 +119,7 @@ impl OmegaHttpInfra {
     fn headers(&self, headers: Option<HeaderMap>) -> HeaderMap {
         let mut headers = headers.unwrap_or_default();
         headers.insert("User-Agent", HeaderValue::from_static("Omega"));
-        headers.insert("X-Title", HeaderValue::from_static("forge"));
+        headers.insert("X-Title", HeaderValue::from_static("Omega"));
         headers.insert(
             "x-app-version",
             HeaderValue::from_str(format!("v{VERSION}").as_str())
@@ -127,7 +127,7 @@ impl OmegaHttpInfra {
         );
         headers.insert(
             "HTTP-Referer",
-            HeaderValue::from_static("https://forgecode.dev"),
+            HeaderValue::from_static("https://Omegacode.dev"),
         );
         headers.insert(
             reqwest::header::CONNECTION,

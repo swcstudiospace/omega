@@ -179,7 +179,7 @@ impl OmegaCommandManager {
                     Ok(Command::Dump(None))
                 }
             }
-            "/act" | "/forge" => Ok(Command::Omega),
+            "/act" | "/Omega" => Ok(Command::Omega),
             "/plan" | "/muse" => Ok(Command::Muse),
             "/help" => Ok(Command::Help),
             "/model" => Ok(Command::Model),
@@ -240,11 +240,11 @@ pub enum Command {
     /// Exit the application without any further action.
     #[strum(props(usage = "Exit the application"))]
     Exit,
-    /// Updates the forge version
-    #[strum(props(usage = "Updates to the latest compatible version of forge"))]
+    /// Updates the Omega version
+    #[strum(props(usage = "Updates to the latest compatible version of Omega"))]
     Update,
-    /// Switch to "forge" agent.
-    /// This can be triggered with the '/forge' command.
+    /// Switch to "Omega" agent.
+    /// This can be triggered with the '/Omega' command.
     #[strum(props(usage = "Enable implementation mode with code changes"))]
     Omega,
     /// Switch to "muse" agent.
@@ -302,7 +302,7 @@ impl Command {
             Command::Info => "/info",
             Command::Usage => "/usage",
             Command::Exit => "/exit",
-            Command::Omega => "/forge",
+            Command::Omega => "/Omega",
             Command::Muse => "/muse",
             Command::Help => "/help",
             Command::Dump(_) => "/dump",

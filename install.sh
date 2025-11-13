@@ -29,7 +29,7 @@ esac
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 if [ "$OS" != "linux" ]; then
     echo -e "${RED}This script is for Linux only. For other platforms, please see:${NC}"
-    echo -e "${BLUE}https://github.com/antinomyhq/forge#installation${NC}"
+    echo -e "${BLUE}https://github.com/swcstudio/omega#installation${NC}"
     exit 1
 fi
 
@@ -45,25 +45,25 @@ fi
 VERSION="${1:-latest}"
 
 # Construct download URL
-DOWNLOAD_URL="https://release-download.tailcall.workers.dev/download/$VERSION/forge-$ARCH-unknown-linux$LIBC_SUFFIX"
+DOWNLOAD_URL="https://release-download.tailcall.workers.dev/download/$VERSION/omega-$ARCH-unknown-linux$LIBC_SUFFIX"
 
 # Create temp directory
 TMP_DIR=$(mktemp -d)
 
-# Download Forge
+# Download Omega
 echo -e "${BLUE}Downloading Omega from $DOWNLOAD_URL...${NC}"
-curl -L "$DOWNLOAD_URL" -o "$TMP_DIR/forge"
+curl -L "$DOWNLOAD_URL" -o "$TMP_DIR/omega"
 
 # Install
 echo -e "${BLUE}Installing to /usr/local/bin...${NC}"
-sudo mv "$TMP_DIR/forge" "/usr/local/bin/"
-sudo chmod +x "/usr/local/bin/forge"
+sudo mv "$TMP_DIR/omega" "/usr/local/bin/"
+sudo chmod +x "/usr/local/bin/omega"
 rm -rf "$TMP_DIR"
 
 # Verify installation
-if command -v forge >/dev/null 2>&1; then
+if command -v omega >/dev/null 2>&1; then
     echo -e "${GREEN}Omega has been successfully installed!${NC}"
-    echo -e "${BLUE}You can now run 'forge' to get started.${NC}"
+    echo -e "${BLUE}You can now run 'omega' to get started.${NC}"
 else
     echo -e "${RED}Installation failed. Please try again or install manually.${NC}"
     exit 1

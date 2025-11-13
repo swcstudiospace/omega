@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-use omega_domain::{ChatCompletionMessage, Content, Workflow};
 use insta::assert_snapshot;
+use omega_domain::{ChatCompletionMessage, Content, Workflow};
 
 use crate::orch_spec::orch_runner::TestContext;
 

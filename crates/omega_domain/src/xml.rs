@@ -100,7 +100,7 @@ mod tests {
     #[test]
     fn test_extract_tag_names_with_prefix() {
         let fixture = "<omega_tool>Something</omega_tool> <omega_tool_call>Content</omega_tool_call> <other>More</other>";
-        let actual = remove_tag_with_prefix(fixture, "forge");
+        let actual = remove_tag_with_prefix(fixture, "Omega");
         // Check that both tool tags have been removed, leaving only <other> tag
         assert!(actual.contains("<other>More</other>"));
         assert!(!actual.contains("<omega_tool>"));
@@ -110,7 +110,7 @@ mod tests {
     #[test]
     fn test_extract_tag_names_with_prefix_no_matches() {
         let fixture = "<other>Some content</other> <another>Other content</another>";
-        let actual = remove_tag_with_prefix(fixture, "forge");
+        let actual = remove_tag_with_prefix(fixture, "Omega");
         let expected = "<other>Some content</other> <another>Other content</another>";
         assert_eq!(actual, expected);
     }
@@ -118,7 +118,7 @@ mod tests {
     #[test]
     fn test_extract_tag_names_with_prefix_nested() {
         let fixture = "<parent><omega_tool>Inner</omega_tool><omega_tool_call>Nested</omega_tool_call></parent>";
-        let actual = remove_tag_with_prefix(fixture, "forge");
+        let actual = remove_tag_with_prefix(fixture, "Omega");
         let expected = "<parent></parent>";
         assert_eq!(actual, expected);
     }
@@ -127,7 +127,7 @@ mod tests {
     fn test_extract_tag_names_with_prefix_duplicates() {
         let fixture =
             "<omega_tool>First</omega_tool><other>Middle</other><omega_tool>Second</omega_tool>";
-        let actual = remove_tag_with_prefix(fixture, "forge");
+        let actual = remove_tag_with_prefix(fixture, "Omega");
         let expected = "<other>Middle</other>";
         assert_eq!(actual, expected);
     }
@@ -135,7 +135,7 @@ mod tests {
     #[test]
     fn test_extract_tag_names_with_prefix_attributes() {
         let fixture = "<omega_tool id=\"1\">Content</omega_tool> <omega_tool_call class=\"important\">More</omega_tool_call>";
-        let actual = remove_tag_with_prefix(fixture, "forge");
+        let actual = remove_tag_with_prefix(fixture, "Omega");
         // Check that both tool tags have been removed
         assert!(!actual.contains("<omega_tool"));
         assert!(!actual.contains("<omega_tool_call"));

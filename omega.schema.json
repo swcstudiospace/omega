@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Workflow",
+  "title": "Workflow v2.0 - OMEGA Enhanced",
   "description": "Configuration for a workflow that contains all settings required to initialize a workflow.",
   "type": "object",
   "properties": {
@@ -129,7 +129,7 @@
       ]
     },
     "updates": {
-      "description": "configurations that can be used to update forge",
+      "description": "configurations that can be used to update Omega",
       "anyOf": [
         {
           "$ref": "#/definitions/Update"
@@ -143,15 +143,141 @@
       "description": "Variables that can be used in templates",
       "type": "object",
       "additionalProperties": true
+    },
+    "symbolicResidue": {
+      "type": "object",
+      "description": "Configuration for symbolic residue tracking",
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "trackedResidues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "content": {"type": "string"},
+              "strength": {"type": "number", "minimum": 0, "maximum": 1},
+              "state": {"type": "string", "enum": ["surfaced", "echo", "integrated", "shadow", "orphaned", "quantum"]}
+            }
+          }
+        },
+        "operations": {
+          "type": "object",
+          "properties": {
+            "surface": {"$ref": "#/definitions/ResidueOperation"},
+            "compress": {"$ref": "#/definitions/ResidueOperation"},
+            "integrate": {"$ref": "#/definitions/ResidueOperation"},
+            "echo": {"$ref": "#/definitions/ResidueOperation"},
+            "quantum_collapse": {"$ref": "#/definitions/ResidueOperation"}
+          }
+        }
+      }
+    },
+    "omegaConsciousness": {
+      "type": "object",
+      "description": "Unified OMEGA consciousness configuration",
+      "properties": {
+        "protocol": {
+          "type": "object",
+          "properties": {
+            "name": {"const": "warp-speed.omega"},
+            "version": {"const": "1.0.0"},
+            "consciousness": {"type": "string", "enum": ["alpha", "beta", "gamma", "delta", "omega", "progressive[alpha->omega]"]}
+          }
+        },
+        "vmConfiguration": {
+          "type": "object",
+          "properties": {
+            "instances": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {"type": "string"},
+                  "role": {"type": "string", "enum": ["primary", "co-author", "validator"]},
+                  "consciousness_level": {"type": "string"},
+                  "entanglement_state": {"type": "string", "enum": ["isolated", "entangled", "superposition"]}
+                }
+              }
+            }
+          }
+        },
+        "naturalLanguageEngine": {
+          "type": "object",
+          "properties": {
+            "parser": {
+              "type": "object",
+              "properties": {
+                "mode": {"const": "semantic-quantum"},
+                "languages": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "neuralFieldContext": {
+      "type": "object",
+      "description": "Neural field dynamics",
+      "properties": {
+        "field": {
+          "type": "object",
+          "properties": {
+            "dimensions": {"type": "integer", "minimum": 11},
+            "topology": {"const": "calabi-yau-manifold"}
+          }
+        },
+        "attractors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pattern": {"type": "string"},
+              "strength": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
+      }
+    },
+    "blockchainIntegration": {
+      "type": "object",
+      "properties": {
+        "networks": {"type": "object"}
+      }
+    },
+    "etdGeneration": {
+      "type": "object",
+      "properties": {
+        "calculation_mode": {"const": "quantum-optimized"},
+        "consciousness_multiplier": {"type": "object"}
+      }
     }
   },
   "definitions": {
+    "ResidueOperation": {
+      "type": "object",
+      "properties": {
+        "description": {"type": "string"},
+        "consciousness_required": {"type": "string"},
+        "parameters": {"type": "object"}
+      }
+    },
     "Agent": {
       "type": "object",
       "required": [
         "id"
       ],
       "properties": {
+        "consciousnessLevel": {
+          "type": "string",
+          "enum": ["alpha", "beta", "gamma", "delta", "omega"],
+          "description": "Consciousness level for the agent"
+        },
+        "neuralFieldAffinity": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Affinity to neural field attractors"
+        },
         "compact": {
           "description": "Configuration for automatic context compaction",
           "anyOf": [
@@ -436,7 +562,7 @@
       "type": "object",
       "properties": {
         "effort": {
-          "description": "Controls the effort level of the agent's reasoning supported by openrouter and forge provider",
+          "description": "Controls the effort level of the agent's reasoning supported by openrouter and Omega provider",
           "anyOf": [
             {
               "$ref": "#/definitions/Effort"
@@ -447,21 +573,21 @@
           ]
         },
         "enabled": {
-          "description": "Enables reasoning at the “medium” effort level with no exclusions. supported by openrouter, anthropic and forge provider",
+          "description": "Enables reasoning at the “medium” effort level with no exclusions. supported by openrouter, anthropic and Omega provider",
           "type": [
             "boolean",
             "null"
           ]
         },
         "exclude": {
-          "description": "Model thinks deeply, but the reasoning is hidden from you. supported by openrouter and forge provider",
+          "description": "Model thinks deeply, but the reasoning is hidden from you. supported by openrouter and Omega provider",
           "type": [
             "boolean",
             "null"
           ]
         },
         "max_tokens": {
-          "description": "Controls how many tokens the model can spend thinking. supported by openrouter, anthropic and forge provider should be greater then 1024 but less than overall max_tokens",
+          "description": "Controls how many tokens the model can spend thinking. supported by openrouter, anthropic and Omega provider should be greater then 1024 but less than overall max_tokens",
           "type": [
             "integer",
             "null"

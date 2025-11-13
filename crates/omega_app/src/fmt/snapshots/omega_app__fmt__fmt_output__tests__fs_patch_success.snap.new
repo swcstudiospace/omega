@@ -1,0 +1,10 @@
+---
+source: crates/omega_app/src/fmt/fmt_output.rs
+assertion_line: 371
+expression: actual
+---
+1        |-Hello world
+2        |-This is a test
+    1    |+Hello universe
+    2    |+This is a test
+    3    |+New line

@@ -20,7 +20,7 @@ pub struct ImageUrl {
     pub detail: Option<String>,
 }
 
-#[derive(Debug, Deserialize, Serialize, Clone)]
+#[derive(Debug, Default, Deserialize, Serialize, Clone)]
 pub struct Message {
     pub role: Role,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -98,6 +98,19 @@ impl MessageContent {
                     false
                 }
             }),
+        }
+    }
+
+    pub fn as_text(&self) -> Option<&str> {
+        match self {
+            MessageContent::Text(text) => Some(text),
+            MessageContent::Parts(parts) => {
+                // Return the first text part if available
+                parts.iter().find_map(|part| match part {
+                    ContentPart::Text { text, .. } => Some(text.as_str()),
+                    ContentPart::ImageUrl { .. } => None,
+                })
+            }
         }
     }
 }
@@ -434,11 +447,12 @@ impl From<omega_domain::Role> for Role {
     }
 }
 
-#[derive(Debug, Deserialize, Display, Serialize, Clone, PartialEq, Eq)]
+#[derive(Debug, Deserialize, Display, Serialize, Clone, PartialEq, Eq, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum Role {
-    System,
+    #[default]
     User,
+    System,
     Assistant,
     Tool,
 }
@@ -582,10 +596,10 @@ mod tests {
         assert_eq!(actual, expected);
     }
 
+    use insta::assert_json_snapshot;
     use omega_domain::{
         ContextMessage, Role, TextMessage, ToolCallFull, ToolCallId, ToolName, ToolResult,
     };
-    use insta::assert_json_snapshot;
 
     #[test]
     fn test_user_message_conversion() {

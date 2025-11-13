@@ -1,0 +1,9 @@
+---
+source: crates/omega_app/src/dto/openai/request.rs
+assertion_line: 600
+expression: router_message
+---
+{
+  "role": "user",
+  "content": "Hello"
+}

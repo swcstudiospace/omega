@@ -13,7 +13,7 @@ description: "Create the next user story markdown from epics/PRD and architectur
 author: "BMad"
 
 # Critical variables from config
-config_source: "{project-root}/.bmad/bmm/config.yaml"
+config_source: "{project-root}/.pap/bmm/config.yaml"
 output_folder: "{config_source}:output_folder"
 user_name: "{config_source}:user_name"
 communication_language: "{config_source}:communication_language"
@@ -21,7 +21,7 @@ date: system-generated
 story_dir: "{config_source}:dev_ephemeral_location/stories"
 
 # Workflow components
-installed_path: "{project-root}/.bmad/bmm/workflows/4-implementation/create-story"
+installed_path: "{project-root}/.pap/bmm/workflows/4-implementation/create-story"
 template: "{installed_path}/template.md"
 instructions: "{installed_path}/instructions.md"
 validation: "{installed_path}/checklist.md"

@@ -3,7 +3,6 @@ pub mod executor;
 
 mod env;
 mod error;
-mod omega_infra;
 mod fs_create_dirs;
 mod fs_meta;
 mod fs_read;
@@ -15,7 +14,10 @@ mod http;
 mod inquire;
 mod mcp_client;
 mod mcp_server;
+mod omega_infra;
 mod walker;
+
+pub mod db;
 
 pub use executor::OmegaCommandExecutorService;
 pub use omega_infra::*;

@@ -274,12 +274,12 @@ async fn test_tool_call_start_end_responses_for_non_agent_tools() {
 
 #[tokio::test]
 async fn test_no_tool_call_start_end_responses_for_agent_tools() {
-    // Call an agent tool (using "forge" which is configured as an agent in the
+    // Call an agent tool (using "Omega" which is configured as an agent in the
     // default workflow)
-    let agent_tool_call = ToolCallFull::new("forge")
+    let agent_tool_call = ToolCallFull::new("Omega")
         .arguments(ToolCallArguments::from(json!({"tasks": ["analyze code"]})));
     let agent_tool_result =
-        ToolResult::new("forge").output(Ok(ToolOutput::text("analysis complete")));
+        ToolResult::new("Omega").output(Ok(ToolOutput::text("analysis complete")));
 
     let attempt_completion_call = ToolCallFull::new("omega_tool_attempt_completion")
         .arguments(json!({"result": "Analysis completed"}));
@@ -311,7 +311,7 @@ async fn test_no_tool_call_start_end_responses_for_agent_tools() {
         .collect();
 
     // Should have ToolCallStart response only for omega_tool_attempt_completion
-    // (not for agent "forge")
+    // (not for agent "Omega")
     let tool_call_start_count = chat_responses
         .iter()
         .filter(|response| matches!(response, ChatResponse::ToolCallStart(_)))
@@ -322,7 +322,7 @@ async fn test_no_tool_call_start_end_responses_for_agent_tools() {
     );
 
     // Should have ToolCallEnd response only for omega_tool_attempt_completion (not
-    // for agent "forge")
+    // for agent "Omega")
     let tool_call_end_count = chat_responses
         .iter()
         .filter(|response| matches!(response, ChatResponse::ToolCallEnd(_)))

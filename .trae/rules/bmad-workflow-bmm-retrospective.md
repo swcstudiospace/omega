@@ -13,7 +13,7 @@ name: "retrospective"
 description: "Run after epic completion to review overall success, extract lessons learned, and explore if new information emerged that might impact the next epic"
 author: "BMad"
 
-config_source: "{project-root}/.bmad/bmm/config.yaml"
+config_source: "{project-root}/.pap/bmm/config.yaml"
 output_folder: "{config_source}:output_folder"
 user_name: "{config_source}:user_name"
 communication_language: "{config_source}:communication_language"
@@ -22,7 +22,7 @@ document_output_language: "{config_source}:document_output_language"
 date: system-generated
 ephemeral_files: "{config_source}:dev_ephemeral_location"
 
-installed_path: "{project-root}/.bmad/bmm/workflows/4-implementation/retrospective"
+installed_path: "{project-root}/.pap/bmm/workflows/4-implementation/retrospective"
 template: false
 instructions: "{installed_path}/instructions.md"
 
@@ -30,7 +30,7 @@ mode: interactive
 trigger: "Run AFTER completing an epic"
 
 required_inputs:
-  - agent_manifest: "{project-root}/.bmad/_cfg/agent-manifest.csv"
+  - agent_manifest: "{project-root}/.pap/_cfg/agent-manifest.csv"
 
 # Smart input file references - handles both whole docs and sharded docs
 # Priority: Whole document first, then sharded version

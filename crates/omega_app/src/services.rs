@@ -2,12 +2,12 @@
 use std::path::{Path, PathBuf};
 
 use bytes::Bytes;
+use merge::Merge;
 use omega_domain::{
     Agent, Attachment, ChatCompletionMessage, CommandOutput, Context, Conversation, ConversationId,
     Environment, File, McpConfig, Model, ModelId, PatchOperation, Provider, ResultStream, Scope,
     ToolCallFull, ToolDefinition, ToolOutput, Workflow,
 };
-use merge::Merge;
 use reqwest::Response;
 use reqwest::header::HeaderMap;
 use reqwest_eventsource::EventSource;
@@ -169,13 +169,13 @@ pub trait EnvironmentService: Send + Sync {
 
 #[async_trait::async_trait]
 pub trait WorkflowService {
-    /// Find a forge.yaml config file by traversing parent directories.
+    /// Find a Omega.yaml config file by traversing parent directories.
     /// Returns the path to the first found config file, or the original path if
     /// none is found.
     async fn resolve(&self, path: Option<std::path::PathBuf>) -> std::path::PathBuf;
 
     /// Reads the workflow from the given path.
-    /// If no path is provided, it will try to find forge.yaml in the current
+    /// If no path is provided, it will try to find Omega.yaml in the current
     /// directory or its parent directories.
     async fn read_workflow(&self, path: Option<&Path>) -> anyhow::Result<Workflow>;
 
@@ -189,12 +189,12 @@ pub trait WorkflowService {
     }
 
     /// Writes the given workflow to the specified path.
-    /// If no path is provided, it will try to find forge.yaml in the current
+    /// If no path is provided, it will try to find Omega.yaml in the current
     /// directory or its parent directories.
     async fn write_workflow(&self, path: Option<&Path>, workflow: &Workflow) -> anyhow::Result<()>;
 
     /// Updates the workflow at the given path using the provided closure.
-    /// If no path is provided, it will try to find forge.yaml in the current
+    /// If no path is provided, it will try to find Omega.yaml in the current
     /// directory or its parent directories.
     ///
     /// The closure receives a mutable reference to the workflow, which can be
@@ -330,7 +330,7 @@ pub trait ProviderRegistry: Send + Sync {
 
 #[async_trait::async_trait]
 pub trait AgentLoaderService: Send + Sync {
-    /// Load all agent definitions from the forge/agent directory
+    /// Load all agent definitions from the Omega/agent directory
     async fn load_agents(&self) -> anyhow::Result<Vec<Agent>>;
 }
 

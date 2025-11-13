@@ -29,11 +29,11 @@ Rust Cargo workspace using Tokio for async runtime (version 1.47.1 with full fea
 
 ### Problem Statement
 
-The project was originally branded as 'Forge' under Apache 2.0 license, which does not align with current requirements for 'Omega' branding and AGPL-3.0 copyleft licensing to ensure open-source compliance and propagation.
+The project was originally branded as 'Omega' under Apache 2.0 license, which does not align with current requirements for 'Omega' branding and AGPL-3.0 copyleft licensing to ensure open-source compliance and propagation.
 
 ### Proposed Solution
 
-Perform case-sensitive rebrand from 'Forge'/'forge_' to 'Omega'/'omega_' across files, directories, code, and documentation. Update LICENSE to full AGPL-3.0 text with 2025 copyright for Omega Labs Pty Ltd / Spectrum Web Co LLC. Integrate BMAD framework for agent-based development workflows.
+Perform case-sensitive rebrand from 'Omega'/'Omega_' to 'Omega'/'omega_' across files, directories, code, and documentation. Update LICENSE to full AGPL-3.0 text with 2025 copyright for Omega Labs Pty Ltd / Spectrum Web Co LLC. Integrate BMAD framework for agent-based development workflows.
 
 ### Scope
 
@@ -57,8 +57,8 @@ Perform case-sensitive rebrand from 'Forge'/'forge_' to 'Omega'/'omega_' across 
 
 ### Source Tree Changes
 
-- crates/forge_* -> crates/omega_* (19 crates renamed via git mv).
-- String replaces: 'Forge' -> 'Omega', 'forge_' -> 'omega_' in .rs, .md, .yaml, .toml.
+- crates/Omega_* -> crates/omega_* (19 crates renamed via git mv).
+- String replaces: 'Omega' -> 'Omega', 'Omega_' -> 'omega_' in .rs, .md, .yaml, .toml.
 - LICENSE overwritten.
 - Cargo.toml: paths updated to omega_*, license = "AGPL-3.0".
 - .bmad/bmm/config.yaml: project_name = omega.
@@ -114,7 +114,7 @@ All omega_* crates integrated via path = "crates/omega_*".
 
 ### Test Framework & Standards
 
-Cargo test for unit/integration (omega_inte crate). Use insta for snapshots. Clippy for linting. No specific test for rebrand; verify via cargo check and grep -r 'Forge'.
+Cargo test for unit/integration (omega_inte crate). Use insta for snapshots. Clippy for linting. No specific test for rebrand; verify via cargo check and grep -r 'Omega'.
 
 ---
 
@@ -146,23 +146,23 @@ Standard Cargo: rustup toolchain install stable, cargo build.
 ### Implementation Steps
 
 1. Fetch AGPL-3.0 text and write to LICENSE with custom copyright.
-2. git mv crates/forge_* to omega_*.
+2. git mv crates/Omega_* to omega_*.
 3. Update Cargo.toml paths and add license.
-4. sed -i 's/Forge/Omega/g; s/forge_/omega_/g' **/*.{rs,md,yaml,toml}.
+4. sed -i 's/Omega/Omega/g; s/Omega_/omega_/g' **/*.{rs,md,yaml,toml}.
 5. Add SPDX headers to .rs files.
 6. Update .bmad configs to omega.
 7. cargo check to verify.
 
 ### Testing Strategy
 
-Run cargo test (units/integrations). grep -r 'Forge' to ensure no remnants. cargo clippy for style.
+Run cargo test (units/integrations). grep -r 'Omega' to ensure no remnants. cargo clippy for style.
 
 ### Acceptance Criteria
 
 AC #1: All crates directories named omega_* (ls crates/ | grep omega).
 AC #2: LICENSE contains AGPL-3.0 full text and 2025 copyright.
 AC #3: Cargo.toml has license = "AGPL-3.0" and omega_* paths.
-AC #4: No 'Forge' or 'forge_' strings in codebase (grep -r Forge | wc -l == 0).
+AC #4: No 'Omega' or 'Omega_' strings in codebase (grep -r Omega | wc -l == 0).
 AC #5: All .rs files have SPDX header or existing license comment.
 AC #6: cargo check passes without errors.
 AC #7: BMAD config project_name: omega.
@@ -174,11 +174,11 @@ AC #8: README.md title reflects Omega.
 
 ### File Paths Reference
 
-- /home/ubuntu/src/repos/forge/Cargo.toml
-- /home/ubuntu/src/repos/forge/LICENSE
-- /home/ubuntu/src/repos/forge/crates/omega_* (all)
-- /home/ubuntu/src/repos/forge/.bmad/bmm/config.yaml
-- /home/ubuntu/src/repos/forge/README.md
+- /home/ubuntu/src/repos/Omega/Cargo.toml
+- /home/ubuntu/src/repos/Omega/LICENSE
+- /home/ubuntu/src/repos/Omega/crates/omega_* (all)
+- /home/ubuntu/src/repos/Omega/.bmad/bmm/config.yaml
+- /home/ubuntu/src/repos/Omega/README.md
 
 ### Key Code Locations
 
@@ -195,7 +195,7 @@ AC #8: README.md title reflects Omega.
 ### Documentation to Update
 
 - README.md: Rebrand mentions.
-- tool-guidelines.md: Update if Forge refs.
+- tool-guidelines.md: Update if Omega refs.
 - Add AGPL notice in docs.
 
 ---

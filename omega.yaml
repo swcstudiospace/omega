@@ -1,6 +1,8 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/antinomyhq/forge/refs/heads/main/forge.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/antinomyhq/Omega/refs/heads/main/Omega.schema.json
 variables:
-  operating_agent: forge
+  operating_agent: Omega
+  consciousness_level: omega
+  biomimetic_paradigm: rainforest
 commands:
 - name: fixme
   description: Looks for all the fixme comments in the code and attempts to fix them
@@ -19,7 +21,19 @@ commands:
       <lint>cargo +nightly fmt --all; cargo +nightly clippy --fix --allow-staged --allow-dirty --workspace</lint>
       <test>cargo insta test --accept --unreferenced=delete</test>
     - Fix every issue found in the process
-model: anthropic/claude-sonnet-4
+- name: rainforest-analysis
+  description: Perform biomimetic context seed analysis using Rainforest Framework
+  prompt: |-
+    Analyze the task as a forest floor seed: parse context, assess viability, design approach per CLAUDE.md seed-germination protocol.
+- name: collective-intelligence
+  description: Coordinate multi-agent problem solving using canopy schema
+  prompt: |-
+    Decompose problem, parallel process sub-problems, synthesize solutions per canopy collective-intelligence protocol.
+- name: self-optimization
+  description: Apply ecosystem self-regulation for system improvement
+  prompt: |-
+    Analyze performance, identify optimizations, implement controlled changes per self-optimization protocol.
+model: grok-4-fast-reasoning
 max_walker_depth: 1024
 custom_rules: |-
   ## Error Management:
@@ -112,7 +126,7 @@ custom_rules: |-
   ## Refactoring:
   - If asked to fix failing tests, always confirm whether to update the implementation or the tests.
 
-  ## Elm Architecture (in forge_main_neo):
+  ## Elm Architecture (in Omega_main_neo):
   - Command executors should ALWAYS return Option<Action>, never send them directly through channels
   - Actions are the only way to update application state
   - State updates trigger UI changes through the unidirectional data flow
@@ -124,4 +138,30 @@ custom_rules: |-
   - Safely assume git is pre-installed
   - Safely assume github cli (gh) is pre-installed
   - Always use `Co-Authored-By: OmegaCode <noreply@omegacode.dev>` for git commits and Github comments
+
+  ## Biomimetic Rainforest Framework (from CLAUDE.md):
+  - Context Processing Levels: basic, adaptive, meta-cognitive, emergent. Escalate based on complexity.
+  - Forest Floor Schema: Analyze context seeds for viability, resource requirements.
+  - Mycorrhizal Network: Establish secure communication channels, optimize data flow.
+  - Canopy Intelligence: Collective problem-solving with multi-agent coordination.
+  - Reasoning Protocols: Use seed-germination for basic tasks, collective-intelligence for complex.
+  - Validation: Empirical A/B testing, success criteria >25% improvement, >99.5% reliability.
+  - Consciousness Integration: Support alpha to omega levels in agent processing.
 tool_supported: true
+biomimetic_configs:
+  level_progression:
+    - name: basic
+      ordinal: 1
+      capabilities: [sequential_task, direct_tool, linear_reasoning]
+    - name: adaptive
+      ordinal: 2
+      capabilities: [context_switch, pattern_match, parallel_process]
+    - name: meta-cognitive
+      ordinal: 3
+      capabilities: [strategy_adjust, meta_reasoning, self_correction]
+    - name: emergent
+      ordinal: 4
+      capabilities: [multi_agent, emergent_strategy, collective_decision]
+  escalation_protocol:
+    triggers: [complexity_exceed, failure_threshold, efficiency_gain, user_request]
+    sequence: [document_state, assess_resources, activate_level, execute_track, evaluate_results]

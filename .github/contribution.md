@@ -32,21 +32,21 @@ cargo run --release
 ## 🏗️ Project Structure
 
 ```
-code-forge/
+code-Omega/
 ├── crates/
-│   ├── forge_main/        # CLI and main application logic
-│   ├── forge_domain/      # Core domain models and interfaces
-│   ├── forge_services/      # HTTP API and database management
-│   ├── forge_tool/        # Tool implementations
-│   └── forge_walker/      # File system operations
+│   ├── Omega_main/        # CLI and main application logic
+│   ├── Omega_domain/      # Core domain models and interfaces
+│   ├── Omega_services/      # HTTP API and database management
+│   ├── Omega_tool/        # Tool implementations
+│   └── Omega_walker/      # File system operations
 ```
 
 ## 🛠️ Core Components
 
-- **Domain Layer** (`forge_domain`) - Core business logic and interfaces
-- **Tool Layer** (`forge_tool`) - Development tools implementation
-- **Server Layer** (`forge_services`) - API endpoints and persistence
-- **Main Application** (`forge_main`) - CLI and application coordination
+- **Domain Layer** (`Omega_domain`) - Core business logic and interfaces
+- **Tool Layer** (`Omega_tool`) - Development tools implementation
+- **Server Layer** (`Omega_services`) - API endpoints and persistence
+- **Main Application** (`Omega_main`) - CLI and application coordination
 
 ## 🔧 Configuration
 

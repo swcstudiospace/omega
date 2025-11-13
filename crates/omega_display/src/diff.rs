@@ -124,7 +124,7 @@ mod tests {
         let old = "line 1\nline 2\nline 3\nline 4\nline 5";
         let new = "line 1\nline 2\nline 3";
         let diff = DiffFormat::format(old, new);
-        let clean_diff = strip_ansi_codes(&diff.diff());
+        let clean_diff = strip_ansi_codes(diff.diff());
         assert_eq!(diff.lines_added(), 1);
         assert_eq!(diff.lines_removed(), 3);
         assert_snapshot!(clean_diff);
@@ -135,7 +135,7 @@ mod tests {
         let old = "line 1\nline 2\nline 3\nline 5\nline 6\nline 7\nline 8\nline 9";
         let new = "line 1\nmodified line\nline 3\nline 5\nline 6\nline 7\nline 8\nline 9";
         let diff = DiffFormat::format(old, new);
-        let clean_diff = strip_ansi_codes(&diff.diff());
+        let clean_diff = strip_ansi_codes(diff.diff());
         assert_eq!(diff.lines_added(), 1);
         assert_eq!(diff.lines_removed(), 1);
         assert_snapshot!(clean_diff);

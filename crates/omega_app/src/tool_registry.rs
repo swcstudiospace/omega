@@ -4,11 +4,11 @@ use std::time::Duration;
 
 use anyhow::Context;
 use console::style;
+use futures::future::join_all;
 use omega_domain::{
     Agent, AgentInput, ChatResponse, ToolCallContext, ToolCallFull, ToolDefinition, ToolName,
     ToolOutput, ToolResult, Tools, ToolsDiscriminants,
 };
-use futures::future::join_all;
 use strum::IntoEnumIterator;
 use tokio::time::timeout;
 

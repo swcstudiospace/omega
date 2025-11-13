@@ -7,7 +7,7 @@ pub fn release_homebrew_job() -> Job {
         .runs_on("ubuntu-latest")
         .add_step(
             Step::uses("actions", "checkout", "v5")
-                .add_with(("repository", "antinomyhq/homebrew-code-forge"))
+                .add_with(("repository", "antinomyhq/homebrew-code-Omega"))
                 .add_with(("ref", "main"))
                 .add_with(("token", "${{ secrets.HOMEBREW_ACCESS }}")),
         )

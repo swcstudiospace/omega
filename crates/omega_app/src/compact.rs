@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 use std::sync::Arc;
 
+use futures::Stream;
 use omega_domain::{
     Agent, ChatCompletionMessage, ChatCompletionMessageFull, Compact, CompactionStrategy, Context,
     ContextMessage, ResultStreamExt, extract_tag_content,
 };
-use futures::Stream;
 use tracing::{debug, info};
 
 use crate::agent::AgentService;
@@ -81,7 +81,7 @@ impl<S: AgentService> Compactor<S> {
         let summary = self
             .services
             .render(
-                "{{> forge-partial-summary-frame.hbs}}",
+                "{{> Omega-partial-summary-frame.hbs}}",
                 &serde_json::json!({ "summary": summary }),
             )
             .await?;
@@ -116,7 +116,7 @@ impl<S: AgentService> Compactor<S> {
                 compact
                     .prompt
                     .as_deref()
-                    .unwrap_or("{{> forge-system-prompt-context-summarizer.hbs}}"),
+                    .unwrap_or("{{> Omega-system-prompt-context-summarizer.hbs}}"),
                 &ctx,
             )
             .await?;

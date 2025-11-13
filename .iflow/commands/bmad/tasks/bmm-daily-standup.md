@@ -4,7 +4,7 @@ When this command is used, execute the following task:
 
 ## Daily Standup Task
 
-<task id=".bmad/bmm/tasks/daily-standup.xml" name="Daily Standup">
+<task id=".pap/bmm/tasks/daily-standup.xml" name="Daily Standup">
   <llm critical="true">
     <i>MANDATORY: Execute ALL steps in the flow section IN EXACT ORDER</i>
     <i>DO NOT skip steps or change the sequence</i>
@@ -32,7 +32,7 @@ When this command is used, execute the following task:
         - Blockers: {{blockers-from-story}}
 
         Team assembled based on story participants:
-        {{ List Agents from {project-root}/.bmad/_cfg/agent-manifest.csv }}
+        {{ List Agents from {project-root}/.pap/_cfg/agent-manifest.csv }}
       </output>
     </step>
 

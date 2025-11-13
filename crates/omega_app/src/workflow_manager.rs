@@ -2,8 +2,8 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use omega_domain::Workflow;
 use merge::Merge;
+use omega_domain::Workflow;
 
 use crate::{AgentLoaderService, WorkflowService};
 

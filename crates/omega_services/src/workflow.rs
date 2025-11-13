@@ -21,13 +21,13 @@ impl<F> OmegaWorkflowService<F> {
 }
 
 impl<F: FileWriterInfra + FileReaderInfra> OmegaWorkflowService<F> {
-    /// Find a forge.yaml config file by traversing parent directories.
+    /// Find a Omega.yaml config file by traversing parent directories.
     /// Returns the path to the first found config file, or the original path if
     /// none is found.
     pub async fn resolve_path(&self, path: Option<PathBuf>) -> PathBuf {
         let path = path.unwrap_or(PathBuf::from("."));
         // If the path exists or this is an explicitly provided path, return it as is
-        if path.exists() || path.to_string_lossy() != "forge.yaml" {
+        if path.exists() || path.to_string_lossy() != "Omega.yaml" {
             return path.to_path_buf();
         }
 
@@ -57,7 +57,7 @@ impl<F: FileWriterInfra + FileReaderInfra> OmegaWorkflowService<F> {
     }
 
     /// Loads the workflow from the given path.
-    /// If the path is just "forge.yaml", searches for it in parent directories.
+    /// If the path is just "Omega.yaml", searches for it in parent directories.
     /// If the file doesn't exist anywhere, creates a new empty workflow file at
     /// the specified path (in the current directory).
     async fn read(&self, path: &Path) -> anyhow::Result<Workflow> {
@@ -82,7 +82,7 @@ impl<F: FileWriterInfra + FileReaderInfra> OmegaWorkflowService<F> {
     // Serializes the workflow to a YAML string.
     fn serialize_workflow(&self, workflow: &Workflow) -> anyhow::Result<String> {
         let lsp =
-            "https://raw.githubusercontent.com/antinomyhq/forge/refs/heads/main/forge.schema.json";
+            "https://raw.githubusercontent.com/antinomyhq/Omega/refs/heads/main/Omega.schema.json";
         let contents = serde_yml::to_string(workflow)?;
         Ok(format!("# yaml-language-server: $schema={lsp}\n{contents}"))
     }
@@ -95,7 +95,7 @@ impl<F: FileWriterInfra + FileReaderInfra> WorkflowService for OmegaWorkflowServ
     }
 
     async fn read_workflow(&self, path: Option<&Path>) -> anyhow::Result<Workflow> {
-        let path_to_use = path.unwrap_or_else(|| Path::new("forge.yaml"));
+        let path_to_use = path.unwrap_or_else(|| Path::new("Omega.yaml"));
         self.read(path_to_use).await
     }
 
@@ -103,7 +103,7 @@ impl<F: FileWriterInfra + FileReaderInfra> WorkflowService for OmegaWorkflowServ
         // First, try to find the config file in parent directories if needed
         let path_buf = match path {
             Some(p) => p.to_path_buf(),
-            None => PathBuf::from("forge.yaml"),
+            None => PathBuf::from("Omega.yaml"),
         };
         let resolved_path = self.resolve_path(Some(path_buf)).await;
 
@@ -116,7 +116,7 @@ impl<F: FileWriterInfra + FileReaderInfra> WorkflowService for OmegaWorkflowServ
         Func: FnOnce(&mut Workflow) + Send,
     {
         // Read the current workflow
-        let path_to_use = path.unwrap_or_else(|| Path::new("forge.yaml"));
+        let path_to_use = path.unwrap_or_else(|| Path::new("Omega.yaml"));
         let mut workflow = self.read(path_to_use).await?;
 
         // Apply the closure to update the workflow
@@ -143,13 +143,13 @@ mod tests {
     fn test_find_config_file_behavior() {
         // Test 1: Return exact path if file exists
         let temp_dir = TempDir::new().unwrap();
-        let config_path = temp_dir.path().join("forge.yaml");
+        let config_path = temp_dir.path().join("Omega.yaml");
         fs::write(&config_path, "test content").unwrap();
 
-        let result = find_config_file_logic(Path::new("forge.yaml"), &config_path);
+        let result = find_config_file_logic(Path::new("Omega.yaml"), &config_path);
         assert_eq!(result, config_path);
 
-        // Test 2: Return original path for non-forge.yaml files
+        // Test 2: Return original path for non-Omega.yaml files
         let custom_path = PathBuf::from("custom-config.yaml");
         let result =
             find_config_file_logic(&custom_path, &temp_dir.path().join("file-that-exists.txt"));
@@ -160,17 +160,17 @@ mod tests {
         let child_dir = parent_dir.join("child");
         fs::create_dir_all(&child_dir).unwrap();
 
-        let parent_config = parent_dir.join("forge.yaml");
+        let parent_config = parent_dir.join("Omega.yaml");
         fs::write(&parent_config, "parent config").unwrap();
 
-        let result = find_config_file_logic(Path::new("forge.yaml"), &parent_config);
+        let result = find_config_file_logic(Path::new("Omega.yaml"), &parent_config);
         assert_eq!(result, parent_config);
     }
 
     // Pure function that tests the core logic without filesystem dependencies
     fn find_config_file_logic(path: &Path, existing_config_path: &Path) -> PathBuf {
         // If the path exists or this is an explicitly provided path, return it as is
-        if path.exists() || path.to_string_lossy() != "forge.yaml" {
+        if path.exists() || path.to_string_lossy() != "Omega.yaml" {
             return path.to_path_buf();
         }
 
@@ -196,12 +196,12 @@ mod tests {
         // Save the original directory and change to the test dir
         let original_dir = std::env::current_dir().unwrap();
 
-        // Only create the directory structure, but don't create forge.yaml
+        // Only create the directory structure, but don't create Omega.yaml
         // so the find function should return the original path
         std::env::set_current_dir(&test_dir).unwrap();
 
         // Test explicitly only the file existence check logic
-        assert!(!Path::new("forge.yaml").exists());
+        assert!(!Path::new("Omega.yaml").exists());
 
         // Restore the original directory
         std::env::set_current_dir(original_dir).unwrap();
@@ -215,12 +215,12 @@ mod tests {
         let child_dir = parent_dir.join("child");
         fs::create_dir_all(&child_dir).unwrap();
 
-        // Create forge.yaml in the parent
-        fs::write(parent_dir.join("forge.yaml"), "# Test").unwrap();
+        // Create Omega.yaml in the parent
+        fs::write(parent_dir.join("Omega.yaml"), "# Test").unwrap();
 
-        // Simulate search with a non-forge.yaml path
+        // Simulate search with a non-Omega.yaml path
         let custom_path = PathBuf::from("custom-config.yaml");
-        let parent_config = parent_dir.join("forge.yaml");
+        let parent_config = parent_dir.join("Omega.yaml");
 
         let result = find_config_file_logic(&custom_path, &parent_config);
 

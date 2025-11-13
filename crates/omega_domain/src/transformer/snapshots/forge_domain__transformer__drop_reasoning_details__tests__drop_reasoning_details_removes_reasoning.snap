@@ -1,5 +1,5 @@
 ---
-source: crates/forge_domain/src/transformer/drop_reasoning_details.rs
+source: crates/Omega_domain/src/transformer/drop_reasoning_details.rs
 expression: snapshot
 ---
 transformation: DropReasoningDetails

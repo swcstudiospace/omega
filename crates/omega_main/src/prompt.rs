@@ -6,9 +6,9 @@ use std::process::Command;
 
 use convert_case::{Case, Casing};
 use derive_setters::Setters;
+use nu_ansi_term::{Color, Style};
 use omega_api::{AgentId, ModelId, Usage};
 use omega_tracker::VERSION;
-use nu_ansi_term::{Color, Style};
 use reedline::{Prompt, PromptHistorySearchStatus};
 
 // Constants
@@ -190,7 +190,7 @@ mod tests {
         let actual = prompt.render_prompt_left();
 
         // Check that it has the expected format with mode and directory displayed
-        assert!(actual.contains("FORGE"));
+        assert!(actual.contains("Omega"));
         assert!(actual.contains(RIGHT_CHEVRON));
     }
 
@@ -210,7 +210,7 @@ mod tests {
         }
 
         // Verify the prompt contains expected elements regardless of $PROMPT var
-        assert!(actual.contains("FORGE"));
+        assert!(actual.contains("Omega"));
         assert!(actual.contains(RIGHT_CHEVRON));
     }
 

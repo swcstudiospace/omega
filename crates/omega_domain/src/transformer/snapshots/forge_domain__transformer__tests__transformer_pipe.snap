@@ -1,5 +1,5 @@
 ---
-source: crates/forge_domain/src/transformer/mod.rs
+source: crates/Omega_domain/src/transformer/mod.rs
 expression: snapshot
 ---
 transformation: TransformToolCalls.pipe(ImageHandling)

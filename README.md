@@ -1,27 +1,13 @@
 <h1 align="center">⚒️ Omega: AI-Enhanced Terminal Development Environment</h1>
 <p align="center">A comprehensive coding agent that integrates AI capabilities with your development environment</p>
 
-<p align="center"><code>npx forgecode@latest</code></p>
-
-[![CI Status](https://img.shields.io/github/actions/workflow/status/antinomyhq/forge/ci.yml?style=for-the-badge)](https://github.com/antinomyhq/forge/actions)
-[![GitHub Release](https://img.shields.io/github/v/release/antinomyhq/forge?style=for-the-badge)](https://github.com/antinomyhq/forge/releases)
-[![Discord](https://img.shields.io/discord/1044859667798568962?style=for-the-badge&cacheSeconds=120&logo=discord)](https://discord.gg/kRZBPpkgwq)
-[![CLA assistant](https://cla-assistant.io/readme/badge/antinomyhq/forge?style=for-the-badge)](https://cla-assistant.io/antinomyhq/forge)
-
-![Code-Omega Demo](https://assets.antinomy.ai/images/omega_demo_2x.gif)
-
----
-
-<details>
-<summary><strong>Table&nbsp;of&nbsp;Contents</strong></summary>
-
 - [Quickstart](#quickstart)
 - [Usage Examples](#usage-examples)
-- [Why Forge?](#why-forge)
+- [Why Omega?](#why-omega)
 - [Command-Line Options](#command-line-options)
 - [Advanced Configuration](#advanced-configuration)
   - [Provider Configuration](#provider-configuration)
-  - [forge.yaml Configuration Options](#forgeyaml-configuration-options)
+  - [omega.yaml Configuration Options](#omegayaml-configuration-options)
   - [Environment Variables](#environment-variables)
   - [MCP Configuration](#mcp-configuration)
   - [Example Use Cases](#example-use-cases)
@@ -36,17 +22,130 @@
 
 ## Quickstart
 
+### Option 1: Install via npm (Recommended for most users)
+
 To get started with Omega, set up your [provider API keys](https://omegacode.dev/docs/custom-providers/) in your `.env` file, then run Omega using the command below:
 
 ```bash
-npx forgecode@latest
+npx omegacode@latest
 ```
 
 That's it! Omega is now ready to assist you with your development tasks.
 
+### Option 2: Build from Source (For developers and contributors)
+
+If you want to build Omega from source or contribute to the project, follow these steps:
+
+#### Prerequisites
+
+- **Rust toolchain** (1.70.0 or later)
+  - Install from [rustup.rs](https://rustup.rs/)
+  - Or use your package manager: `brew install rust` (macOS), `apt install rustc cargo` (Ubuntu)
+- **Git** for cloning the repository
+
+#### Installation Steps
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/antinomyhq/omega.git
+   cd omega
+   ```
+
+2. **Set up your API keys:**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your preferred AI provider API keys
+   ```
+
+3. **Build Omega in release mode:**
+   ```bash
+   cargo build --release
+   ```
+
+4. **Run Omega:**
+   ```bash
+   # Option A: Run directly from build directory
+   ./target/release/omega
+   
+   # Option B: Add to PATH for global access
+   sudo cp target/release/omega /usr/local/bin/
+   omega
+   ```
+
+5. **Verify installation:**
+   ```bash
+   omega --version
+   # Output: Omega 0.1.0-dev
+   
+   omega --help
+   # Shows comprehensive help with all available options
+   ```
+
+#### Development Build
+
+For development and debugging, you can build in debug mode:
+
+```bash
+cargo build
+./target/debug/omega
+```
+
+#### Running Tests
+
+Omega includes comprehensive test suites. Run tests with:
+
+```bash
+# Run all tests
+cargo test
+
+# Run tests for a specific crate
+cargo test -p omega_main
+
+# Run tests with output
+cargo test -- --nocapture
+```
+
+#### Development Workflow
+
+For active development, you can use cargo watch for automatic rebuilds:
+
+```bash
+# Install cargo-watch if not already installed
+cargo install cargo-watch
+
+# Watch for changes and rebuild automatically
+cargo watch -x build -x test
+```
+
+#### Troubleshooting Build Issues
+
+If you encounter build errors:
+
+1. **Clean build artifacts:**
+   ```bash
+   cargo clean
+   cargo build --release
+   ```
+
+2. **Update dependencies:**
+   ```bash
+   cargo update
+   cargo build --release
+   ```
+
+3. **Check Rust version:**
+   ```bash
+   rustc --version  # Should be 1.70.0 or later
+   ```
+
+4. **Build with verbose output:**
+   ```bash
+   cargo build --release --verbose
+   ```
+
 ## Usage Examples
 
-Forge can be used in different ways depending on your needs. Here are some common usage patterns:
+Omega can be used in different ways depending on your needs. Here are some common usage patterns:
 
 <details>
 <summary><strong>Code Understanding</strong></summary>
@@ -150,25 +249,86 @@ Omega helps you code faster, solve complex problems, and learn new technologies 
 
 ## Command-Line Options
 
-Here's a quick reference of Omega's command-line options:
+Here's a comprehensive reference of Omega's command-line options:
+
+### Basic Options
 
 | Option                          | Description                                                |
 | ------------------------------- | ---------------------------------------------------------- |
 | `-p, --prompt <PROMPT>`         | Direct prompt to process without entering interactive mode |
 | `-c, --command <COMMAND>`       | Path to a file containing initial commands to execute      |
 | `-w, --workflow <WORKFLOW>`     | Path to a file containing the workflow to execute          |
-| `-e, --event <EVENT>`           | Dispatch an event to the workflow                          |
-| `--conversation <CONVERSATION>` | Path to a file containing the conversation to execute      |
+| `-e, --event <EVENT>`           | Dispatch an event to the workflow (JSON format)           |
+| `--conversation <CONVERSATION>` | Path to a file containing the conversation to execute  |
 | `-r, --restricted`              | Enable restricted shell mode for enhanced security         |
 | `--verbose`                     | Enable verbose output mode                                 |
+| `-n, --neo-ui`                  | Enable Neo UI mode (modern interface) [WIP]               |
+| `--sandbox <SANDBOX>`         | Create a new sandbox env and start Omega in that directory |
 | `-h, --help`                    | Print help information                                     |
 | `-V, --version`                 | Print version                                              |
+
+### Subcommands
+
+| Command | Description |
+| ------- | ----------- |
+| `mcp`   | Group of MCP-related commands |
+| `info`  | Print information about the environment |
+| `help`  | Print help information |
+
+### MCP (Model Context Protocol) Commands
+
+Omega supports MCP for external tool integration:
+
+| Command | Description |
+| ------- | ----------- |
+| `omega mcp list` | List all configured MCP servers |
+| `omega mcp add` | Add a new MCP server interactively |
+| `omega mcp add-json` | Add a server using JSON configuration |
+| `omega mcp get` | Get details of a specific server |
+| `omega mcp remove` | Remove an MCP server |
+
+### Usage Examples
+
+```bash
+# Run Omega in interactive mode
+omega
+
+# Process a direct prompt
+omega --prompt "Explain how the authentication system works in this codebase"
+
+# Run with a workflow file
+omega --workflow ./my-workflow.yaml
+
+# Dispatch an event to a running workflow
+omega --event '{"name": "fix_issue", "value": "449"}' --workflow ./my-workflow.yaml
+
+# Run in restricted mode for security
+omega --restricted --prompt "Review this code for security issues"
+
+# Enable verbose output for debugging
+omega --verbose --prompt "Debug this error"
+
+# Use the new UI
+omega --neo-ui
+
+# Create and run in a sandbox environment
+omega --sandbox feature-branch
+
+# Run with initial commands from a file
+omega --command ./initial-commands.txt
+
+# Run with a conversation file
+omega --conversation ./conversation.json
+
+# Get environment information
+omega info
+```
 
 ## Advanced Configuration
 
 ### Provider Configuration
 
-Forge supports multiple AI providers. Below are setup instructions for each supported provider
+Omega supports multiple AI providers. Below are setup instructions for each supported provider
 
 <details>
 <summary><strong>OpenRouter</strong></summary>
@@ -178,7 +338,7 @@ Forge supports multiple AI providers. Below are setup instructions for each supp
 OPENROUTER_API_KEY=<your_openrouter_api_key>
 ```
 
-_No changes in `forge.yaml` required_
+_No changes in `omega.yaml` required_
 
 </details>
 
@@ -190,7 +350,7 @@ _No changes in `forge.yaml` required_
 REQUESTY_API_KEY=<your_requesty_api_key>
 ```
 
-_No changes in `forge.yaml` required_
+_No changes in `omega.yaml` required_
 
 </details>
 
@@ -215,7 +375,7 @@ OPENAI_API_KEY=<your_openai_api_key>
 ```
 
 ```yaml
-# forge.yaml
+# omega.yaml
 model: o3-mini-high
 ```
 
@@ -230,7 +390,7 @@ ANTHROPIC_API_KEY=<your_anthropic_api_key>
 ```
 
 ```yaml
-# forge.yaml
+# omega.yaml
 model: claude-3.7-sonnet
 ```
 
@@ -248,7 +408,7 @@ OPENAI_URL=https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJ
 ```
 
 ```yaml
-# forge.yaml
+# omega.yaml
 model: publishers/anthropic/models/claude-3-7-sonnet
 ```
 
@@ -264,7 +424,7 @@ OPENAI_URL=<your_provider_url>
 ```
 
 ```yaml
-# forge.yaml
+# omega.yaml
 model: <provider-specific-model>
 ```
 
@@ -280,7 +440,7 @@ OPENAI_URL=https://api.groq.com/openai/v1
 ```
 
 ```yaml
-# forge.yaml
+# omega.yaml
 model: deepseek-r1-distill-llama-70b
 ```
 
@@ -306,13 +466,13 @@ To use Amazon Bedrock models with Omega, you'll need to first set up the [Bedroc
    ```
 
    ```yaml
-   # forge.yaml
+   # omega.yaml
    model: anthropic.claude-3-opus
    ```
 
    </details>
 
-### forge.yaml Configuration Options
+### omega.yaml Configuration Options
 
 ### Environment Variables
 
@@ -325,11 +485,11 @@ Control how Omega handles retry logic for failed requests:
 
 ```bash
 # .env
-FORGE_RETRY_INITIAL_BACKOFF_MS=1000    # Initial backoff time in milliseconds (default: 1000)
-FORGE_RETRY_BACKOFF_FACTOR=2           # Multiplier for backoff time (default: 2)
-FORGE_RETRY_MAX_ATTEMPTS=3             # Maximum retry attempts (default: 3)
-FORGE_SUPPRESS_RETRY_ERRORS=false      # Suppress retry error messages (default: false)
-FORGE_RETRY_STATUS_CODES=429,500,502   # HTTP status codes to retry (default: 429,500,502,503,504)
+Omega_RETRY_INITIAL_BACKOFF_MS=1000    # Initial backoff time in milliseconds (default: 1000)
+Omega_RETRY_BACKOFF_FACTOR=2           # Multiplier for backoff time (default: 2)
+Omega_RETRY_MAX_ATTEMPTS=3             # Maximum retry attempts (default: 3)
+Omega_SUPPRESS_RETRY_ERRORS=false      # Suppress retry error messages (default: false)
+Omega_RETRY_STATUS_CODES=429,500,502   # HTTP status codes to retry (default: 429,500,502,503,504)
 ```
 
 </details>
@@ -341,19 +501,19 @@ Fine-tune HTTP client behavior for API requests:
 
 ```bash
 # .env
-FORGE_HTTP_CONNECT_TIMEOUT=30              # Connection timeout in seconds (default: 30)
-FORGE_HTTP_READ_TIMEOUT=900                # Read timeout in seconds (default: 900)
-FORGE_HTTP_POOL_IDLE_TIMEOUT=90            # Pool idle timeout in seconds (default: 90)
-FORGE_HTTP_POOL_MAX_IDLE_PER_HOST=5        # Max idle connections per host (default: 5)
-FORGE_HTTP_MAX_REDIRECTS=10                # Maximum redirects to follow (default: 10)
-FORGE_HTTP_USE_HICKORY=false               # Use Hickory DNS resolver (default: false)
-FORGE_HTTP_TLS_BACKEND=default             # TLS backend: "default" or "rustls" (default: "default")
-FORGE_HTTP_MIN_TLS_VERSION=1.2             # Minimum TLS version: "1.0", "1.1", "1.2", "1.3"
-FORGE_HTTP_MAX_TLS_VERSION=1.3             # Maximum TLS version: "1.0", "1.1", "1.2", "1.3"
-FORGE_HTTP_ADAPTIVE_WINDOW=true            # Enable HTTP/2 adaptive window (default: true)
-FORGE_HTTP_KEEP_ALIVE_INTERVAL=60          # Keep-alive interval in seconds (default: 60, use "none"/"disabled" to disable)
-FORGE_HTTP_KEEP_ALIVE_TIMEOUT=10           # Keep-alive timeout in seconds (default: 10)
-FORGE_HTTP_KEEP_ALIVE_WHILE_IDLE=true      # Keep-alive while idle (default: true)
+Omega_HTTP_CONNECT_TIMEOUT=30              # Connection timeout in seconds (default: 30)
+Omega_HTTP_READ_TIMEOUT=900                # Read timeout in seconds (default: 900)
+Omega_HTTP_POOL_IDLE_TIMEOUT=90            # Pool idle timeout in seconds (default: 90)
+Omega_HTTP_POOL_MAX_IDLE_PER_HOST=5        # Max idle connections per host (default: 5)
+Omega_HTTP_MAX_REDIRECTS=10                # Maximum redirects to follow (default: 10)
+Omega_HTTP_USE_HICKORY=false               # Use Hickory DNS resolver (default: false)
+Omega_HTTP_TLS_BACKEND=default             # TLS backend: "default" or "rustls" (default: "default")
+Omega_HTTP_MIN_TLS_VERSION=1.2             # Minimum TLS version: "1.0", "1.1", "1.2", "1.3"
+Omega_HTTP_MAX_TLS_VERSION=1.3             # Maximum TLS version: "1.0", "1.1", "1.2", "1.3"
+Omega_HTTP_ADAPTIVE_WINDOW=true            # Enable HTTP/2 adaptive window (default: true)
+Omega_HTTP_KEEP_ALIVE_INTERVAL=60          # Keep-alive interval in seconds (default: 60, use "none"/"disabled" to disable)
+Omega_HTTP_KEEP_ALIVE_TIMEOUT=10           # Keep-alive timeout in seconds (default: 10)
+Omega_HTTP_KEEP_ALIVE_WHILE_IDLE=true      # Keep-alive while idle (default: true)
 ```
 
 </details>
@@ -377,7 +537,7 @@ Configuring the tool calls settings:
 
 ```bash
 # .env
-FORGE_TOOL_TIMEOUT=300         # Maximum execution time in seconds for a tool before it is terminated to prevent hanging the session. (default: 300)
+Omega_TOOL_TIMEOUT=300         # Maximum execution time in seconds for a tool before it is terminated to prevent hanging the session. (default: 300)
 ```
 
 </details>
@@ -389,7 +549,7 @@ System-level environment variables (usually set automatically):
 
 ```bash
 # .env
-FORGE_MAX_SEARCH_RESULT_BYTES=101024   # Maximum bytes for search results (default: 101024 - 10 KB)
+Omega_MAX_SEARCH_RESULT_BYTES=101024   # Maximum bytes for search results (default: 101024 - 10 KB)
 SHELL=/bin/zsh                         # Shell to use for command execution (Unix/Linux/macOS)
 COMSPEC=cmd.exe                        # Command processor to use (Windows)
 ```
@@ -404,7 +564,7 @@ The `omega.yaml` file supports several advanced configuration options that let y
 Add your own guidelines that all agents should follow when generating responses.
 
 ```yaml
-# forge.yaml
+# omega.yaml
 custom_rules: |
   1. Always add comprehensive error handling to any code you write.
   2. Include unit tests for all new functions.
@@ -419,7 +579,7 @@ custom_rules: |
 Define custom commands as shortcuts for repetitive prompts:
 
 ```yaml
-# forge.yaml
+# omega.yaml
 commands:
   - name: 'refactor'
     description: 'Refactor selected code'
@@ -434,7 +594,7 @@ commands:
 Specify the default AI model to use for all agents in the workflow.
 
 ```yaml
-# forge.yaml
+# omega.yaml
 model: 'claude-3.7-sonnet'
 ```
 
@@ -446,7 +606,7 @@ model: 'claude-3.7-sonnet'
 Control how deeply Omega traverses your project directory structure when gathering context.
 
 ```yaml
-# forge.yaml
+# omega.yaml
 max_walker_depth: 3 # Limit directory traversal to 3 levels deep
 ```
 
@@ -458,7 +618,7 @@ max_walker_depth: 3 # Limit directory traversal to 3 levels deep
 Adjust the creativity and randomness in AI responses. Lower values (0.0-0.3) produce more focused, deterministic outputs, while higher values (0.7-2.0) generate more diverse and creative results.
 
 ```yaml
-# forge.yaml
+# omega.yaml
 temperature: 0.7 # Balanced creativity and focus
 ```
 
@@ -469,7 +629,7 @@ temperature: 0.7 # Balanced creativity and focus
 Control how many times a tool can fail before Omega forces completion to prevent infinite retry loops. This helps avoid situations where an agent gets stuck repeatedly trying the same failing operation.
 
 ```yaml
-# forge.yaml
+# omega.yaml
 max_tool_failure_per_turn: 3 # Allow up to 3 failures per tool before forcing completion
 ```
 
@@ -483,7 +643,7 @@ Set to a higher value if you want more retry attempts, or lower if you want fast
 Limit the maximum number of requests an agent can make in a single conversation turn. This prevents runaway conversations and helps control API usage and costs.
 
 ```yaml
-# forge.yaml
+# omega.yaml
 max_requests_per_turn: 50 # Allow up to 50 requests per turn
 ```
 
@@ -508,19 +668,19 @@ Configure MCP servers using the CLI:
 
 ```bash
 # List all MCP servers
-forge mcp list
+omega mcp list
 
 # Add a new server
-forge mcp add
+omega mcp add
 
 # Add a server using JSON format
-forge mcp add-json
+omega mcp add-json
 
 # Get server details
-forge mcp get
+omega mcp get
 
 # Remove a server
-forge mcp remove
+omega mcp remove
 ```
 
 Or manually create a `.mcp.json` file with the following structure:
@@ -564,7 +724,7 @@ MCP tools can be used as part of multi-agent workflows, allowing specialized age
 
 ## Documentation
 
-For comprehensive documentation on all features and capabilities, please visit the [documentation site](https://github.com/antinomyhq/forge/tree/main/docs).
+For comprehensive documentation on all features and capabilities, please visit the [documentation site](https://github.com/antinomyhq/omega/tree/main/docs).
 
 ---
 

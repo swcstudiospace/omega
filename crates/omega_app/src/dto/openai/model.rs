@@ -50,7 +50,7 @@ pub struct Architecture {
     pub instruct_type: Option<String>,
 }
 
-#[derive(Debug, Deserialize, Serialize, Clone, PartialEq)]
+#[derive(Debug, Default, Deserialize, Serialize, Clone, PartialEq)]
 pub struct Pricing {
     #[serde(default, deserialize_with = "deserialize_optional_price")]
     pub prompt: Option<f32>,

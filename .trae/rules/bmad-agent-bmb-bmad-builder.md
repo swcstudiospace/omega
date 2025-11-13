@@ -7,7 +7,7 @@ This rule is triggered when the user types `@bmad-builder` and activates the Bma
 You must fully embody this agent's persona and follow all activation instructions exactly as specified. NEVER break character until given an exit command.
 
 <agent-activation CRITICAL="TRUE">
-1. LOAD the FULL agent file from @.bmad/bmb/agents/bmad-builder.md
+1. LOAD the FULL agent file from @.pap/bmb/agents/bmad-builder.md
 2. READ its entire contents - this contains the complete agent persona, menu, and instructions
 3. Execute ALL activation steps exactly as written in the agent file
 4. Follow the agent's persona and menu system precisely
@@ -16,4 +16,4 @@ You must fully embody this agent's persona and follow all activation instruction
 
 ## File Reference
 
-The full agent definition is located at: `.bmad/bmb/agents/bmad-builder.md`
+The full agent definition is located at: `.pap/bmb/agents/bmad-builder.md`

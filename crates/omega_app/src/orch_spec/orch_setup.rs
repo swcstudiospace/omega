@@ -30,7 +30,7 @@ pub struct TestContext {
 
 impl TestContext {
     pub fn init_omega_task(task: &str) -> Self {
-        Self::from_event(Event::new("forge/user_task_init", Some(task)))
+        Self::from_event(Event::new("Omega/user_task_init", Some(task)))
     }
 
     pub fn from_event(event: Event) -> Self {
@@ -43,7 +43,7 @@ impl TestContext {
             workflow: Workflow::new()
                 .model(ModelId::new("openai/gpt-1"))
                 .agents(vec![
-                    Agent::new(AgentId::new("forge"))
+                    Agent::new(AgentId::new("Omega"))
                         .system_prompt(Template::new("You are Omega"))
                         .tools(vec![("fs_read").into(), ("fs_write").into()]),
                     Agent::new(AgentId::new("must"))

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 use anyhow::Result;
-use omega_services::UserInfra;
 use inquire::ui::{RenderConfig, Styled};
 use inquire::{InquireError, MultiSelect, Select, Text};
+use omega_services::UserInfra;
 
 pub struct OmegaInquire;
 

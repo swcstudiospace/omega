@@ -50,9 +50,9 @@ mod tests {
     use std::path::PathBuf;
 
     use console::strip_ansi_codes;
+    use insta::assert_snapshot;
     use omega_display::TitleFormat;
     use omega_domain::{Environment, PatchOperation};
-    use insta::assert_snapshot;
     use pretty_assertions::assert_eq;
     use url::Url;
 
@@ -119,7 +119,7 @@ mod tests {
             stdout_max_line_length: 2000,
             http: Default::default(),
             max_file_size: 0,
-            omega_api_url: Url::parse("http://forgecode.dev/api").unwrap(),
+            omega_api_url: Url::parse("http://Omegacode.dev/api").unwrap(),
         }
     }
 

@@ -4,5 +4,9 @@
 pub mod anthropic;
 mod app_config;
 pub mod openai;
+pub mod xai;
+pub mod openrouter;
 
 pub use app_config::*;
+pub use xai::*;
+pub use openrouter::*;

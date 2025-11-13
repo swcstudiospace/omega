@@ -33,7 +33,7 @@ pub struct Workflow {
     #[serde(default, skip_serializing_if = "HashMap::is_empty")]
     pub variables: HashMap<String, Value>,
 
-    /// configurations that can be used to update forge
+    /// configurations that can be used to update Omega
     #[merge(strategy = crate::merge::option)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub updates: Option<Update>,
@@ -146,7 +146,7 @@ pub struct Workflow {
 
 lazy_static! {
     static ref DEFAULT_WORKFLOW: Workflow =
-        serde_yml::from_str(include_str!("../../../forge.default.yaml")).unwrap();
+        serde_yml::from_str(include_str!("../../../omega.default.yaml")).unwrap();
 }
 
 impl Default for Workflow {

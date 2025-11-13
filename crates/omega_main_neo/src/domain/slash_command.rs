@@ -41,7 +41,7 @@ pub enum SlashCommand {
     #[strum(message = "List all available tools with their descriptions and schema")]
     Tools,
 
-    #[strum(message = "Updates to the latest compatible version of forge")]
+    #[strum(message = "Updates to the latest compatible version of Omega")]
     Update,
 }
 
@@ -71,7 +71,7 @@ mod tests {
 
     #[test]
     fn test_slash_command_from_string() {
-        let fixture = "forge";
+        let fixture = "Omega";
         let actual = SlashCommand::from_str(fixture).unwrap();
         let expected = SlashCommand::Omega;
         assert_eq!(actual, expected);
@@ -96,7 +96,7 @@ mod tests {
     #[test]
     fn test_demonstration_of_slash_command_usage() {
         // Demonstrate parsing from string
-        let fixture = "forge";
+        let fixture = "Omega";
         let actual = SlashCommand::from_str(fixture).unwrap();
         let expected = SlashCommand::Omega;
         assert_eq!(actual, expected);

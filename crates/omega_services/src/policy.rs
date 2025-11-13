@@ -72,7 +72,7 @@ where
         }
     }
 
-    /// Load all policy definitions from the forge/policies directory
+    /// Load all policy definitions from the Omega/policies directory
     async fn read_policies(&self) -> anyhow::Result<Option<PolicyConfig>> {
         let policies_path = self.permissions_path();
         if !self.infra.exists(&policies_path).await? {

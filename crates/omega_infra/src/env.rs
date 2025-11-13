@@ -42,15 +42,15 @@ impl OmegaEnvironmentInfra {
         let retry_config = resolve_retry_config();
 
         let omega_api_url = self
-            .get_env_var("FORGE_API_URL")
+            .get_env_var("Omega_API_URL")
             .as_ref()
             .and_then(|url| Url::parse(url.as_str()).ok())
-            .unwrap_or_else(|| Url::parse(Provider::FORGE_URL).unwrap());
+            .unwrap_or_else(|| Url::parse(Provider::Omega_URL).unwrap());
 
         // Convert 10 KB to bytes as default
         let default_max_bytes: f64 = 10.0 * 1024.0;
         let max_bytes =
-            parse_env::<f64>("FORGE_MAX_SEARCH_RESULT_BYTES").unwrap_or(default_max_bytes);
+            parse_env::<f64>("Omega_MAX_SEARCH_RESULT_BYTES").unwrap_or(default_max_bytes);
 
         Environment {
             os: std::env::consts::OS.to_string(),
@@ -58,8 +58,8 @@ impl OmegaEnvironmentInfra {
             cwd,
             shell: self.get_shell_path(),
             base_path: dirs::home_dir()
-                .map(|a| a.join("forge"))
-                .unwrap_or(PathBuf::from(".").join("forge")),
+                .map(|a| a.join("Omega"))
+                .unwrap_or(PathBuf::from(".").join("Omega")),
             home: dirs::home_dir(),
             retry_config,
             max_search_lines: 200,
@@ -68,8 +68,8 @@ impl OmegaEnvironmentInfra {
             max_read_size: 2000,
             stdout_max_prefix_length: 200,
             stdout_max_suffix_length: 200,
-            tool_timeout: parse_env::<u64>("FORGE_TOOL_TIMEOUT").unwrap_or(300),
-            stdout_max_line_length: parse_env::<usize>("FORGE_STDOUT_MAX_LINE_LENGTH")
+            tool_timeout: parse_env::<u64>("Omega_TOOL_TIMEOUT").unwrap_or(300),
+            stdout_max_line_length: parse_env::<usize>("Omega_STDOUT_MAX_LINE_LENGTH")
                 .unwrap_or(2000),
             http: resolve_http_config(),
             max_file_size: 256 << 10, // 256 KiB
@@ -121,21 +121,21 @@ fn parse_env<T: FromStr>(name: &str) -> Option<T> {
 fn resolve_retry_config() -> RetryConfig {
     let mut config = RetryConfig::default();
 
-    if let Some(parsed) = parse_env::<u64>("FORGE_RETRY_INITIAL_BACKOFF_MS") {
+    if let Some(parsed) = parse_env::<u64>("Omega_RETRY_INITIAL_BACKOFF_MS") {
         config.initial_backoff_ms = parsed;
     }
-    if let Some(parsed) = parse_env::<u64>("FORGE_RETRY_BACKOFF_FACTOR") {
+    if let Some(parsed) = parse_env::<u64>("Omega_RETRY_BACKOFF_FACTOR") {
         config.backoff_factor = parsed;
     }
-    if let Some(parsed) = parse_env::<usize>("FORGE_RETRY_MAX_ATTEMPTS") {
+    if let Some(parsed) = parse_env::<usize>("Omega_RETRY_MAX_ATTEMPTS") {
         config.max_retry_attempts = parsed;
     }
-    if let Some(parsed) = parse_env::<bool>("FORGE_SUPPRESS_RETRY_ERRORS") {
+    if let Some(parsed) = parse_env::<bool>("Omega_SUPPRESS_RETRY_ERRORS") {
         config.suppress_retry_errors = parsed;
     }
 
     // Special handling for comma-separated status codes
-    if let Ok(val) = std::env::var("FORGE_RETRY_STATUS_CODES") {
+    if let Ok(val) = std::env::var("Omega_RETRY_STATUS_CODES") {
         let status_codes: Vec<u16> = val
             .split(',')
             .filter_map(|code| code.trim().parse::<u16>().ok())
@@ -151,50 +151,50 @@ fn resolve_retry_config() -> RetryConfig {
 fn resolve_http_config() -> omega_domain::HttpConfig {
     let mut config = omega_domain::HttpConfig::default();
 
-    if let Some(parsed) = parse_env::<u64>("FORGE_HTTP_CONNECT_TIMEOUT") {
+    if let Some(parsed) = parse_env::<u64>("Omega_HTTP_CONNECT_TIMEOUT") {
         config.connect_timeout = parsed;
     }
-    if let Some(parsed) = parse_env::<u64>("FORGE_HTTP_READ_TIMEOUT") {
+    if let Some(parsed) = parse_env::<u64>("Omega_HTTP_READ_TIMEOUT") {
         config.read_timeout = parsed;
     }
-    if let Some(parsed) = parse_env::<u64>("FORGE_HTTP_POOL_IDLE_TIMEOUT") {
+    if let Some(parsed) = parse_env::<u64>("Omega_HTTP_POOL_IDLE_TIMEOUT") {
         config.pool_idle_timeout = parsed;
     }
-    if let Some(parsed) = parse_env::<usize>("FORGE_HTTP_POOL_MAX_IDLE_PER_HOST") {
+    if let Some(parsed) = parse_env::<usize>("Omega_HTTP_POOL_MAX_IDLE_PER_HOST") {
         config.pool_max_idle_per_host = parsed;
     }
-    if let Some(parsed) = parse_env::<usize>("FORGE_HTTP_MAX_REDIRECTS") {
+    if let Some(parsed) = parse_env::<usize>("Omega_HTTP_MAX_REDIRECTS") {
         config.max_redirects = parsed;
     }
-    if let Some(parsed) = parse_env::<bool>("FORGE_HTTP_USE_HICKORY") {
+    if let Some(parsed) = parse_env::<bool>("Omega_HTTP_USE_HICKORY") {
         config.hickory = parsed;
     }
-    if let Some(parsed) = parse_env::<TlsBackend>("FORGE_HTTP_TLS_BACKEND") {
+    if let Some(parsed) = parse_env::<TlsBackend>("Omega_HTTP_TLS_BACKEND") {
         config.tls_backend = parsed;
     }
-    if let Some(parsed) = parse_env::<TlsVersion>("FORGE_HTTP_MIN_TLS_VERSION") {
+    if let Some(parsed) = parse_env::<TlsVersion>("Omega_HTTP_MIN_TLS_VERSION") {
         config.min_tls_version = Some(parsed);
     }
-    if let Some(parsed) = parse_env::<TlsVersion>("FORGE_HTTP_MAX_TLS_VERSION") {
+    if let Some(parsed) = parse_env::<TlsVersion>("Omega_HTTP_MAX_TLS_VERSION") {
         config.max_tls_version = Some(parsed);
     }
-    if let Some(parsed) = parse_env::<bool>("FORGE_HTTP_ADAPTIVE_WINDOW") {
+    if let Some(parsed) = parse_env::<bool>("Omega_HTTP_ADAPTIVE_WINDOW") {
         config.adaptive_window = parsed;
     }
 
     // Special handling for keep_alive_interval to allow disabling it
-    if let Ok(val) = std::env::var("FORGE_HTTP_KEEP_ALIVE_INTERVAL") {
+    if let Ok(val) = std::env::var("Omega_HTTP_KEEP_ALIVE_INTERVAL") {
         if val.to_lowercase() == "none" || val.to_lowercase() == "disabled" {
             config.keep_alive_interval = None;
-        } else if let Some(parsed) = parse_env::<u64>("FORGE_HTTP_KEEP_ALIVE_INTERVAL") {
+        } else if let Some(parsed) = parse_env::<u64>("Omega_HTTP_KEEP_ALIVE_INTERVAL") {
             config.keep_alive_interval = Some(parsed);
         }
     }
 
-    if let Some(parsed) = parse_env::<u64>("FORGE_HTTP_KEEP_ALIVE_TIMEOUT") {
+    if let Some(parsed) = parse_env::<u64>("Omega_HTTP_KEEP_ALIVE_TIMEOUT") {
         config.keep_alive_timeout = parsed;
     }
-    if let Some(parsed) = parse_env::<bool>("FORGE_HTTP_KEEP_ALIVE_WHILE_IDLE") {
+    if let Some(parsed) = parse_env::<bool>("Omega_HTTP_KEEP_ALIVE_WHILE_IDLE") {
         config.keep_alive_while_idle = parsed;
     }
 
@@ -228,11 +228,11 @@ mod tests {
 
     fn clean_retry_env_vars() {
         let retry_env_vars = [
-            "FORGE_RETRY_INITIAL_BACKOFF_MS",
-            "FORGE_RETRY_BACKOFF_FACTOR",
-            "FORGE_RETRY_MAX_ATTEMPTS",
-            "FORGE_RETRY_STATUS_CODES",
-            "FORGE_SUPPRESS_RETRY_ERRORS",
+            "Omega_RETRY_INITIAL_BACKOFF_MS",
+            "Omega_RETRY_BACKOFF_FACTOR",
+            "Omega_RETRY_MAX_ATTEMPTS",
+            "Omega_RETRY_STATUS_CODES",
+            "Omega_SUPPRESS_RETRY_ERRORS",
         ];
 
         for var in &retry_env_vars {
@@ -244,19 +244,19 @@ mod tests {
 
     fn clean_http_env_vars() {
         let http_env_vars = [
-            "FORGE_HTTP_CONNECT_TIMEOUT",
-            "FORGE_HTTP_READ_TIMEOUT",
-            "FORGE_HTTP_POOL_IDLE_TIMEOUT",
-            "FORGE_HTTP_POOL_MAX_IDLE_PER_HOST",
-            "FORGE_HTTP_MAX_REDIRECTS",
-            "FORGE_HTTP_USE_HICKORY",
-            "FORGE_HTTP_TLS_BACKEND",
-            "FORGE_HTTP_MIN_TLS_VERSION",
-            "FORGE_HTTP_MAX_TLS_VERSION",
-            "FORGE_HTTP_ADAPTIVE_WINDOW",
-            "FORGE_HTTP_KEEP_ALIVE_INTERVAL",
-            "FORGE_HTTP_KEEP_ALIVE_TIMEOUT",
-            "FORGE_HTTP_KEEP_ALIVE_WHILE_IDLE",
+            "Omega_HTTP_CONNECT_TIMEOUT",
+            "Omega_HTTP_READ_TIMEOUT",
+            "Omega_HTTP_POOL_IDLE_TIMEOUT",
+            "Omega_HTTP_POOL_MAX_IDLE_PER_HOST",
+            "Omega_HTTP_MAX_REDIRECTS",
+            "Omega_HTTP_USE_HICKORY",
+            "Omega_HTTP_TLS_BACKEND",
+            "Omega_HTTP_MIN_TLS_VERSION",
+            "Omega_HTTP_MAX_TLS_VERSION",
+            "Omega_HTTP_ADAPTIVE_WINDOW",
+            "Omega_HTTP_KEEP_ALIVE_INTERVAL",
+            "Omega_HTTP_KEEP_ALIVE_TIMEOUT",
+            "Omega_HTTP_KEEP_ALIVE_WHILE_IDLE",
         ];
 
         for var in &http_env_vars {
@@ -311,11 +311,11 @@ mod tests {
 
         // Test environment variable overrides
         unsafe {
-            env::set_var("FORGE_RETRY_INITIAL_BACKOFF_MS", "500");
-            env::set_var("FORGE_RETRY_BACKOFF_FACTOR", "3");
-            env::set_var("FORGE_RETRY_MAX_ATTEMPTS", "5");
-            env::set_var("FORGE_RETRY_STATUS_CODES", "429,500,502");
-            env::set_var("FORGE_SUPPRESS_RETRY_ERRORS", "true");
+            env::set_var("Omega_RETRY_INITIAL_BACKOFF_MS", "500");
+            env::set_var("Omega_RETRY_BACKOFF_FACTOR", "3");
+            env::set_var("Omega_RETRY_MAX_ATTEMPTS", "5");
+            env::set_var("Omega_RETRY_STATUS_CODES", "429,500,502");
+            env::set_var("Omega_SUPPRESS_RETRY_ERRORS", "true");
         }
 
         let actual = resolve_retry_config();
@@ -334,9 +334,9 @@ mod tests {
 
         // Set invalid values - should fallback to defaults
         unsafe {
-            env::set_var("FORGE_RETRY_INITIAL_BACKOFF_MS", "invalid");
-            env::set_var("FORGE_RETRY_MAX_ATTEMPTS", "abc");
-            env::set_var("FORGE_RETRY_STATUS_CODES", "invalid,codes");
+            env::set_var("Omega_RETRY_INITIAL_BACKOFF_MS", "invalid");
+            env::set_var("Omega_RETRY_MAX_ATTEMPTS", "abc");
+            env::set_var("Omega_RETRY_STATUS_CODES", "invalid,codes");
         }
 
         let actual = resolve_retry_config();
@@ -362,11 +362,11 @@ mod tests {
 
         // Test environment variable overrides
         unsafe {
-            env::set_var("FORGE_HTTP_CONNECT_TIMEOUT", "30");
-            env::set_var("FORGE_HTTP_USE_HICKORY", "true");
-            env::set_var("FORGE_HTTP_TLS_BACKEND", "rustls");
-            env::set_var("FORGE_HTTP_MIN_TLS_VERSION", "1.2");
-            env::set_var("FORGE_HTTP_KEEP_ALIVE_INTERVAL", "30");
+            env::set_var("Omega_HTTP_CONNECT_TIMEOUT", "30");
+            env::set_var("Omega_HTTP_USE_HICKORY", "true");
+            env::set_var("Omega_HTTP_TLS_BACKEND", "rustls");
+            env::set_var("Omega_HTTP_MIN_TLS_VERSION", "1.2");
+            env::set_var("Omega_HTTP_KEEP_ALIVE_INTERVAL", "30");
         }
 
         let actual = resolve_http_config();
@@ -386,7 +386,7 @@ mod tests {
         // Test "none" and "disabled" values disable keep_alive_interval
         for disable_value in ["none", "disabled", "NONE", "DISABLED"] {
             unsafe {
-                env::set_var("FORGE_HTTP_KEEP_ALIVE_INTERVAL", disable_value);
+                env::set_var("Omega_HTTP_KEEP_ALIVE_INTERVAL", disable_value);
             }
             let actual = resolve_http_config();
             assert_eq!(actual.keep_alive_interval, None);
@@ -398,7 +398,7 @@ mod tests {
     #[test]
     fn test_max_search_result_bytes() {
         unsafe {
-            env::remove_var("FORGE_MAX_SEARCH_RESULT_BYTES");
+            env::remove_var("Omega_MAX_SEARCH_RESULT_BYTES");
         }
 
         // Test default value
@@ -409,27 +409,27 @@ mod tests {
 
         // Test environment override
         unsafe {
-            env::set_var("FORGE_MAX_SEARCH_RESULT_BYTES", "1048576");
+            env::set_var("Omega_MAX_SEARCH_RESULT_BYTES", "1048576");
         }
         let environment = omega_env.get_environment();
         assert_eq!(environment.max_search_result_bytes, 1048576);
 
         // Test fractional value gets ceiled
         unsafe {
-            env::set_var("FORGE_MAX_SEARCH_RESULT_BYTES", "524288.5");
+            env::set_var("Omega_MAX_SEARCH_RESULT_BYTES", "524288.5");
         }
         let environment = omega_env.get_environment();
         assert_eq!(environment.max_search_result_bytes, 524289);
 
         // Test invalid value falls back to default
         unsafe {
-            env::set_var("FORGE_MAX_SEARCH_RESULT_BYTES", "invalid");
+            env::set_var("Omega_MAX_SEARCH_RESULT_BYTES", "invalid");
         }
         let environment = omega_env.get_environment();
         assert_eq!(environment.max_search_result_bytes, expected_default);
 
         unsafe {
-            env::remove_var("FORGE_MAX_SEARCH_RESULT_BYTES");
+            env::remove_var("Omega_MAX_SEARCH_RESULT_BYTES");
         }
     }
 
@@ -441,7 +441,7 @@ mod tests {
         // Test Default value when env var is not set
         {
             unsafe {
-                env::remove_var("FORGE_TOOL_TIMEOUT");
+                env::remove_var("Omega_TOOL_TIMEOUT");
             }
             let env = infra.get_environment();
             assert_eq!(env.tool_timeout, 300);
@@ -450,12 +450,12 @@ mod tests {
         // Test Value from env var
         {
             unsafe {
-                env::set_var("FORGE_TOOL_TIMEOUT", "15");
+                env::set_var("Omega_TOOL_TIMEOUT", "15");
             }
             let env = infra.get_environment();
             assert_eq!(env.tool_timeout, 15);
             unsafe {
-                env::remove_var("FORGE_TOOL_TIMEOUT");
+                env::remove_var("Omega_TOOL_TIMEOUT");
             }
         }
 

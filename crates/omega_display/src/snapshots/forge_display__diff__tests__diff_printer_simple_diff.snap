@@ -1,5 +1,5 @@
 ---
-source: crates/forge_display/src/diff.rs
+source: crates/Omega_display/src/diff.rs
 expression: clean_diff
 ---
 1   1    | line 1

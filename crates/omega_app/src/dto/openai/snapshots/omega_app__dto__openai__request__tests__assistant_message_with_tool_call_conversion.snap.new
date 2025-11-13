@@ -1,0 +1,19 @@
+---
+source: crates/omega_app/src/dto/openai/request.rs
+assertion_line: 642
+expression: router_message
+---
+{
+  "role": "assistant",
+  "content": "Using tool",
+  "tool_calls": [
+    {
+      "id": "123",
+      "type": "function",
+      "function": {
+        "name": "test_tool",
+        "arguments": "{\"key\":\"value\"}"
+      }
+    }
+  ]
+}

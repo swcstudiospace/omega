@@ -12,7 +12,7 @@ use crate::{
 };
 
 /// A service for loading agent definitions from individual files in the
-/// forge/agent directory
+/// Omega/agent directory
 pub struct AgentLoaderService<F> {
     infra: Arc<F>,
 
@@ -32,7 +32,7 @@ impl<F> AgentLoaderService<F> {
 impl<F: FileReaderInfra + FileWriterInfra + FileInfoInfra + EnvironmentInfra + DirectoryReaderInfra>
     omega_app::AgentLoaderService for AgentLoaderService<F>
 {
-    /// Load all agent definitions from the forge/agent directory
+    /// Load all agent definitions from the Omega/agent directory
     async fn load_agents(&self) -> anyhow::Result<Vec<Agent>> {
         self.load_agents().await
     }
@@ -41,7 +41,7 @@ impl<F: FileReaderInfra + FileWriterInfra + FileInfoInfra + EnvironmentInfra + D
 impl<F: FileReaderInfra + FileWriterInfra + FileInfoInfra + EnvironmentInfra + DirectoryReaderInfra>
     AgentLoaderService<F>
 {
-    /// Load all agent definitions from the forge/agent directory
+    /// Load all agent definitions from the Omega/agent directory
     async fn load_agents(&self) -> anyhow::Result<Vec<Agent>> {
         if let Some(agents) = self.cache.lock().await.as_ref() {
             return Ok(agents.clone());

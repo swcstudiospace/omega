@@ -223,7 +223,7 @@ impl<S: AgentService> Orchestrator<S> {
 
             let rendered_prompt = self
                 .services
-                .render("{{> forge-custom-agent-template.hbs }}", &ctx)
+                .render("{{> Omega-custom-agent-template.hbs }}", &ctx)
                 .await?;
 
             context.set_first_system_message(rendered_prompt)
@@ -547,7 +547,7 @@ impl<S: AgentService> Orchestrator<S> {
                 let content = self
                     .services
                     .render(
-                        "{{> forge-partial-tool-required.hbs}}",
+                        "{{> Omega-partial-tool-required.hbs}}",
                         &serde_json::json!({
                             "tool_supported": tool_supported
                         }),

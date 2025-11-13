@@ -1,0 +1,6 @@
+---
+source: crates/omega_app/src/operation.rs
+assertion_line: 1627
+expression: to_value(actual)
+---
+<interrupted>No feedback provided</interrupted>

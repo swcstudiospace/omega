@@ -16,7 +16,7 @@ pub fn display() -> io::Result<()> {
         ("New conversation:", "/new"),
         ("Get started:", "/info, /usage, /help"),
         ("Switch model:", "/model"),
-        ("Switch agent:", "/forge or /muse or /agent"),
+        ("Switch agent:", "/Omega or /muse or /agent"),
         ("Update:", "/update"),
         ("Quit:", "/exit or <CTRL+D>"),
     ];

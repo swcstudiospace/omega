@@ -6,7 +6,7 @@ This rule defines the Shard Document tool.
 
 When this tool is triggered, execute the following:
 
-<tool id=".bmad/core/tasks/shard-doc" name="Shard Document"
+<tool id=".pap/core/tasks/shard-doc" name="Shard Document"
   description="Splits large markdown documents into smaller, organized files based on level 2 (default) sections" webskip="true"
   standalone="true">
   <objective>Split large markdown documents into smaller, organized files based on level 2 sections using @kayvan/markdown-tree-parser tool</objective>

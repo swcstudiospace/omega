@@ -1,0 +1,6 @@
+---
+source: crates/omega_app/src/operation.rs
+assertion_line: 1593
+expression: to_value(actual)
+---
+<success>[Task was completed successfully. Now wait for user feedback]</success>

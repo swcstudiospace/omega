@@ -2,10 +2,10 @@
 use std::path::{Path, PathBuf};
 
 use anyhow::Result;
-use omega_fs::OmegaFS;
-use omega_services::DirectoryReaderInfra;
 use futures::future::join_all;
 use globset::{Glob, GlobSetBuilder};
+use omega_fs::OmegaFS;
+use omega_services::DirectoryReaderInfra;
 
 /// Service for reading multiple files from a directory asynchronously
 pub struct OmegaDirectoryReaderService;

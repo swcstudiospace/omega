@@ -1,0 +1,16 @@
+---
+source: crates/omega_app/src/operation.rs
+assertion_line: 749
+expression: to_value(actual)
+---
+<shell_output
+  command="echo hello"
+  shell="/bin/bash"
+  exit_code="0"
+>
+<stdout
+  total_lines="2"
+><![CDATA[hello
+world]]>
+</stdout>
+</shell_output>

@@ -6,9 +6,9 @@ This rule defines the Advanced Elicitation task workflow.
 
 When this task is triggered, execute the following workflow:
 
-<task id=".bmad/core/tasks/adv-elicit.xml" name="Advanced Elicitation" standalone="true"
-  methods="{project-root}/.bmad/core/tasks/adv-elicit-methods.csv"
-  agent-party="{project-root}/.bmad/_cfg/agent-manifest.csv">
+<task id=".pap/core/tasks/adv-elicit.xml" name="Advanced Elicitation" standalone="true"
+  methods="{project-root}/.pap/core/tasks/adv-elicit-methods.csv"
+  agent-party="{project-root}/.pap/_cfg/agent-manifest.csv">
   <llm critical="true">
     <i>MANDATORY: Execute ALL steps in the flow section IN EXACT ORDER</i>
     <i>DO NOT skip steps or change the sequence</i>

@@ -1,0 +1,11 @@
+---
+source: crates/omega_app/src/operation.rs
+assertion_line: 940
+expression: to_value(actual)
+---
+<shell_output
+  command="silent_command"
+  shell="/bin/bash"
+  exit_code="0"
+>
+</shell_output>

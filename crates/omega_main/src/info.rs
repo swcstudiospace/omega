@@ -171,7 +171,7 @@ pub fn get_usage(state: &UIState) -> Info {
         .add_key_value("Total Tokens", state.usage.total_tokens.to_string())
         .add_key_value("Cached Tokens", state.usage.cached_tokens.to_string());
 
-    let is_omega_provider = state.provider.as_ref().is_some_and(|p| p.is_forge());
+    let is_omega_provider = state.provider.as_ref().is_some_and(|p| p.is_Omega());
     if let Some(cost) = state.usage.cost.as_ref()
         && !is_omega_provider
     {
@@ -318,7 +318,7 @@ impl From<&UserUsage> for Info {
             info = info.add_key_value(
                 "Subscription",
                 format!(
-                    "{} [Upgrade https://app.forgecode.dev/app/billing]",
+                    "{} [Upgrade https://app.Omegacode.dev/app/billing]",
                     plan.r#type.to_uppercase()
                 ),
             );

@@ -287,7 +287,7 @@ pub struct FSUndo {
 /// Prevents potentially harmful operations like absolute path execution and
 /// directory changes. Use for file system interaction, running utilities,
 /// installing packages, or executing build commands. For operations requiring
-/// unrestricted access, advise users to run forge CLI with '-u' flag. Returns
+/// unrestricted access, advise users to run Omega CLI with '-u' flag. Returns
 /// complete output including stdout, stderr, and exit code for diagnostic
 /// purposes.
 #[derive(Default, Debug, Clone, Serialize, Deserialize, JsonSchema, ToolDescription, PartialEq)]
@@ -536,7 +536,7 @@ impl ToolDescription for Tools {
 }
 lazy_static::lazy_static! {
     // Cache of all tool names
-    static ref FORGE_TOOLS: HashSet<ToolName> = Tools::iter()
+    static ref Omega_TOOLS: HashSet<ToolName> = Tools::iter()
         .map(ToolName::new)
         .collect();
 }
@@ -577,7 +577,7 @@ impl Tools {
             .input_schema(self.schema())
     }
     pub fn contains(tool_name: &ToolName) -> bool {
-        FORGE_TOOLS.contains(tool_name)
+        Omega_TOOLS.contains(tool_name)
     }
     pub fn should_yield(tool_name: &ToolName) -> bool {
         // Tools that convey that the execution should yield
